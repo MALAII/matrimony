@@ -343,9 +343,11 @@
 }
 
 .storyCardLogo {
-  width: 48px;
+  width: 54px;
   height: 48px;
-  object-fit: contain;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1.5px solid rgba(217, 154, 36, 0.75);
 }
 
 .storyCardBrand {
