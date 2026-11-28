@@ -26,7 +26,6 @@ import {
 import { useAuth } from '@/context/AuthContext';
 import {
   getMySubscriptionApi,
-  getMemberCreditsApi,
   createSubscriptionOrderApi,
   verifySubscriptionPaymentApi,
 } from '@/lib/api';
@@ -63,14 +62,13 @@ const MEMBERSHIP_PLANS = [
     name: 'Gold',
     term: '3 Months',
     blurb: 'A focused quarter of searching.',
-    total: '150',
+    total: 'Direct',
     featured: false,
     icon: Gem,
     features: [
       'Full candidate profile access',
-      '50 contact credits every month',
-      '1 credit on first view, 0 on repeat views',
-      'Unused monthly credits do not carry forward',
+      'Verified candidate contact visibility',
+      'Astrological porutham matching',
       '7-day browsing grace period',
     ],
   },
@@ -79,15 +77,14 @@ const MEMBERSHIP_PLANS = [
     name: 'Platinum',
     term: '6 Months',
     blurb: 'Unhurried, continuous search.',
-    total: '300',
+    total: 'Direct',
     tag: 'Most popular',
     featured: true,
     icon: Crown,
     features: [
       'Full candidate profile access',
-      '50 contact credits every month',
-      '1 credit on first view, 0 on repeat views',
-      'Unused monthly credits do not carry forward',
+      'Verified candidate contact visibility',
+      'Astrological porutham matching',
       '7-day browsing grace period',
       'Best value for a longer search',
     ],
@@ -96,24 +93,24 @@ const MEMBERSHIP_PLANS = [
 
 const FAQ_ITEMS = [
   {
-    q: 'How do contact view credits work?',
-    a: 'Each plan allocates 50 fresh contact unlocking credits per 30-day monthly cycle. When you unlock a candidate contact for the first time, 1 credit is consumed. Viewing that same candidate again in the future costs 0 credits forever.',
+    q: 'How does candidate contact visibility work?',
+    a: 'Mobile numbers are protected under administrative privacy controls. Once candidate details are verified and enabled by the administrator, active subscribers can view contact numbers directly.',
   },
   {
-    q: 'Do unused monthly credits carry forward?',
-    a: 'No. Unused credits expire at the end of each 30-day cycle to ensure active matchmaking engagement. A fresh quota of 50 credits is automatically allocated at the start of each new monthly cycle.',
+    q: 'Can non-subscribers view candidate phone numbers?',
+    a: 'No. Candidate contact details are strictly confidential and visible only to verified members holding an active subscription on approved profiles.',
   },
   {
     q: 'What is the 7-day browsing grace period?',
-    a: 'When your subscription reaches its expiration date, you automatically enter a 7-day complimentary browsing grace period. You can continue searching candidate profiles; new contact unlocking resumes as soon as you renew.',
+    a: 'When your subscription reaches its expiration date, you automatically enter a 7-day complimentary browsing grace period. You can continue searching candidate profiles; contact number visibility resumes as soon as you renew.',
   },
   {
     q: 'Why are candidate telephone numbers protected?',
-    a: 'To safeguard candidate privacy and maintain family dignity, phone numbers are never displayed publicly. They are strictly revealed only to verified members who consciously unlock a profile using their contact credits.',
+    a: 'To safeguard candidate privacy and maintain family dignity, phone numbers are never displayed publicly. They are strictly revealed only on admin-approved profiles to members with an active subscription.',
   },
   {
     q: 'Are online membership payments safe and verified?',
-    a: 'Yes. All subscription payments are encrypted using 256-bit industry-standard banking gateways with instant digital verification and automated credit allocation.',
+    a: 'Yes. All subscription payments are encrypted using 256-bit industry-standard banking gateways with instant digital verification.',
   },
 ];
 
@@ -125,7 +122,6 @@ export default function MembershipPage() {
 
   const [loading, setLoading] = useState(true);
   const [subscriptionData, setSubscriptionData] = useState(null);
-  const [creditData, setCreditData] = useState(null);
   const [errorMessage, setErrorMessage] = useState('');
   const [processingPlan, setProcessingPlan] = useState(null);
   const [checkoutNotice, setCheckoutNotice] = useState(null);
@@ -143,7 +139,6 @@ export default function MembershipPage() {
       const subRes = await getMySubscriptionApi();
       if (subRes.status === 401) {
         setSubscriptionData(null);
-        setCreditData(null);
         setLoading(false);
         return;
       }
@@ -152,13 +147,6 @@ export default function MembershipPage() {
         setSubscriptionData(subRes.data);
       } else {
         setSubscriptionData(null);
-      }
-
-      const credRes = await getMemberCreditsApi();
-      if (credRes.success && credRes.data) {
-        setCreditData(credRes.data);
-      } else {
-        setCreditData(null);
       }
     } catch (err) {
       setErrorMessage('Unable to load subscription details. Please check your network connection.');
@@ -180,7 +168,6 @@ export default function MembershipPage() {
   const subscription = subscriptionData?.subscription;
   const hasSubscription = subscriptionData?.hasSubscription && Boolean(subscription);
   const subscriptionStatus = subscription?.status || 'none';
-  const credits = creditData?.credits;
 
   const handleInitiateCheckout = async (plan) => {
     setCheckoutNotice(null);
@@ -277,7 +264,7 @@ export default function MembershipPage() {
           setProcessingPlan(plan.code);
           setCheckoutNotice({
             type: 'loading',
-            message: 'Payment received. Verifying transaction and activating membership credits...',
+            message: 'Payment received. Verifying transaction and activating membership privileges...',
           });
 
           try {
@@ -290,7 +277,7 @@ export default function MembershipPage() {
             if (verifyRes.success) {
               setCheckoutNotice({
                 type: 'success',
-                message: 'Payment verified successfully! Your subscription and 50 monthly contact view credits are now active.',
+                message: 'Payment verified successfully! Your subscription and contact visibility privileges are now active.',
               });
               await loadMembershipDetails();
             } else {
@@ -331,10 +318,6 @@ export default function MembershipPage() {
     }
   };
 
-  const creditRemaining = credits?.creditsRemaining ?? 0;
-  const creditAllocated = credits?.creditsAllocated || 50;
-  const creditPercent = Math.min(100, Math.max(0, Math.round((creditRemaining / creditAllocated) * 100)));
-
   return (
     <div className={styles.page}>
       {/* Editorial Luxury Hero */}
@@ -364,9 +347,9 @@ export default function MembershipPage() {
             <div className={styles.kickerPill}>
               <Sparkles size={13} /> ஸ்ரீ வாராஹி திருமண தகவல் மையம் &bull; Membership &amp; Privileges
             </div>
-            <h1>Membership &amp; Credits Dashboard</h1>
+            <h1>Membership &amp; Privileges Dashboard</h1>
             <p className={styles.heroDesc}>
-              Review your active matrimonial subscription term, monthly contact unlocking credits, and transparent quarterly/half-yearly membership tiers.
+              Review your active matrimonial subscription term, candidate contact visibility privileges, and transparent quarterly/half-yearly membership tiers.
             </p>
 
             <div className={styles.heroTrustStrip}>
@@ -374,7 +357,7 @@ export default function MembershipPage() {
                 <ShieldCheck size={14} /> Phone Privacy Shield
               </span>
               <span className={styles.heroTrustPill}>
-                <Zap size={14} /> Zero Repeat Deductions (மீண்டும் கிரெடிட் இல்லை)
+                <Zap size={14} /> Direct Verified Contact Access
               </span>
               <span className={styles.heroTrustPill}>
                 <Clock size={14} /> 7-Day Browsing Grace Period
@@ -382,22 +365,19 @@ export default function MembershipPage() {
             </div>
           </div>
 
-          {/* Quick Credit Summary for Active Members */}
-          {currentUser && credits && (
-            <aside className={styles.heroCreditsCard} aria-label="Available contact credits">
+          {/* Quick Status Summary for Active Members */}
+          {currentUser && hasSubscription && subscriptionStatus === 'active' && (
+            <aside className={styles.heroCreditsCard} aria-label="Active membership status">
               <div className={styles.heroCreditsTop}>
-                <span><Phone size={15} /> Contact Credits</span>
-                <em>Cycle #{credits.cycleNumber || 1}</em>
+                <span><Award size={15} /> Plan Status</span>
+                <em style={{ color: '#10b981', fontWeight: 600 }}>Active</em>
               </div>
               <div className={styles.heroCreditsNum}>
-                <strong>{creditRemaining}</strong>
-                <span>/ {creditAllocated} remaining</span>
-              </div>
-              <div className={styles.heroBar} role="progressbar" aria-valuenow={creditRemaining} aria-valuemin="0" aria-valuemax={creditAllocated}>
-                <i style={{ width: `${creditPercent}%` }} />
+                <strong style={{ fontSize: '1.4rem' }}>{subscription.planCode === 'SIX_MONTHS' ? '6 Months' : '3 Months'}</strong>
+                <span>{subscription.planCode === 'SIX_MONTHS' ? 'Platinum Plan' : 'Gold Plan'}</span>
               </div>
               <div className={styles.heroCreditsNote}>
-                {credits.creditsUsed || 0} unlocked this cycle • 0 credits on repeat views
+                Term valid until {formatDate(subscription.endDate)}
               </div>
             </aside>
           )}
@@ -467,16 +447,16 @@ export default function MembershipPage() {
             /* Loading Skeleton State */
             <div className={styles.loadingSkeleton}>
               <RefreshCw size={30} className="animate-spin" style={{ color: 'var(--rose-deep)', margin: '0 auto' }} />
-              <p>Loading membership status and contact credit balance...</p>
+              <p>Loading membership status and contact privileges...</p>
             </div>
           ) : !currentUser ? (
             /* Guest Welcome Panel matching Homepage CTA Style */
             <div className={styles.guestPanel}>
               <div className={styles.guestLeft}>
                 <span className={styles.guestTag}>Matrimonial Membership</span>
-                <h2>Sign In to View Your Membership &amp; Credits</h2>
+                <h2>Sign In to View Your Membership &amp; Privileges</h2>
                 <p>
-                  Already have an account? Sign in to review your current plan duration, active monthly contact credits, and candidate profile privileges.
+                  Already have an account? Sign in to review your current plan duration, candidate contact privileges, and profile access.
                 </p>
                 <div className={styles.guestActions}>
                   <Link href="/login?redirect=/membership" className={styles.btnPrimary}>
@@ -494,15 +474,15 @@ export default function MembershipPage() {
                   <div className={styles.guestPerkIcon}>
                     <Phone size={18} />
                   </div>
-                  <strong>50 Credits/Month</strong>
-                  <span>Unlock candidate contacts directly</span>
+                  <strong>Direct Contact Access</strong>
+                  <span>View verified numbers on approved profiles</span>
                 </div>
                 <div className={styles.guestPerkItem}>
                   <div className={styles.guestPerkIcon}>
                     <Zap size={18} />
                   </div>
-                  <strong>Zero Repeat Costs</strong>
-                  <span>Re-view candidates anytime at 0 credits</span>
+                  <strong>Verified Families</strong>
+                  <span>Profiles curated with genuine biodata</span>
                 </div>
                 <div className={styles.guestPerkItem}>
                   <div className={styles.guestPerkIcon}>
@@ -564,34 +544,21 @@ export default function MembershipPage() {
                   </div>
                 </div>
 
-                {/* 2. Contact View Credits */}
+                {/* 2. Contact View Privileges */}
                 <div className={styles.metricCard}>
                   <div className={styles.metricHead}>
                     <div className={styles.metricIconWrap}>
                       <Phone size={18} />
                     </div>
-                    <span>Contact Unlocking Credits</span>
+                    <span>Contact Visibility Privileges</span>
                   </div>
                   <div className={styles.metricBody}>
-                    <div className={styles.metricCreditsBig}>
-                      {credits ? credits.creditsRemaining : 50}{' '}
-                      <span className={styles.metricCreditsSub}>
-                        / {credits ? credits.creditsAllocated : 50} Available
-                      </span>
+                    <div className={styles.metricRow}>
+                      <label>Status:</label>
+                      <strong style={{ color: '#15803d' }}>Enabled for Subscribers</strong>
                     </div>
-                    <div
-                      className={styles.creditProgressBar}
-                      role="progressbar"
-                      aria-valuenow={creditRemaining}
-                      aria-valuemin="0"
-                      aria-valuemax={creditAllocated}
-                    >
-                      <i style={{ width: `${creditPercent}%` }} />
-                    </div>
-                    <p style={{ fontSize: '0.82rem', color: 'rgba(255, 255, 255, 0.72)', margin: 0, lineHeight: 1.45 }}>
-                      Cycle #{credits?.cycleNumber || 1} • {credits?.creditsUsed || 0} unlocked this cycle.
-                      <br />
-                      Re-viewing unlocked candidates costs 0 credits forever.
+                    <p style={{ fontSize: '0.82rem', color: 'rgba(255, 255, 255, 0.72)', margin: '0.5rem 0 0', lineHeight: 1.45 }}>
+                      Mobile numbers are visible on all admin-approved candidate profiles with direct Call and WhatsApp actions.
                     </p>
                   </div>
                 </div>
@@ -611,7 +578,7 @@ export default function MembershipPage() {
                     </li>
                     <li>
                       <span className={styles.metricCheckIcon}><Check size={12} strokeWidth={3} /></span>
-                      <span>Zero Repeat Deductions for Unlocked Contacts</span>
+                      <span>Direct Connect for Admin-Approved Profiles</span>
                     </li>
                     <li>
                       <span className={styles.metricCheckIcon}><Check size={12} strokeWidth={3} /></span>
@@ -627,7 +594,7 @@ export default function MembershipPage() {
               <span className={styles.kicker} style={{ color: 'var(--gold)' }}>7-Day Browsing Grace Period</span>
               <h2 style={{ marginTop: '0.4rem' }}>Your Active Term Has Ended</h2>
               <p>
-                Your membership ended on <strong>{formatDate(subscription?.endDate)}</strong>. You are currently browsing in your complimentary 7-day grace period ending on <strong>{formatDate(subscription?.gracePeriodEndDate)}</strong>. Profile viewing remains active; new contact unlocking is paused until plan renewal.
+                Your membership ended on <strong>{formatDate(subscription?.endDate)}</strong>. You are currently browsing in your complimentary 7-day grace period ending on <strong>{formatDate(subscription?.gracePeriodEndDate)}</strong>. Profile viewing remains active; candidate contact visibility resumes as soon as you renew your membership.
               </p>
               <Link href="/members" className={styles.btnPrimary}>
                 Browse Profiles in Grace Period <ArrowRight size={16} />
@@ -640,10 +607,10 @@ export default function MembershipPage() {
               <h2 style={{ marginTop: '0.4rem' }}>Membership &amp; Grace Period Expired</h2>
               <p>
                 Your subscription and 7-day browsing grace period expired on{' '}
-                <strong>{formatDate(subscription?.gracePeriodEndDate || subscription?.endDate)}</strong>. Candidate contact view credits are currently disabled.
+                <strong>{formatDate(subscription?.gracePeriodEndDate || subscription?.endDate)}</strong>. Candidate contact details are currently hidden.
               </p>
               <p style={{ fontSize: '0.94rem', color: 'var(--rose-deep)', fontWeight: 600, marginBottom: '1.25rem' }}>
-                Choose a plan below to renew your membership and unlock verified candidate contacts.
+                Choose a plan below to renew your membership and view verified candidate contacts.
               </p>
             </div>
           ) : (
@@ -652,7 +619,7 @@ export default function MembershipPage() {
               <span className={styles.kicker}>Registered Account • No Active Plan</span>
               <h2 style={{ marginTop: '0.4rem' }}>Welcome, {currentUser?.name || 'Member'}</h2>
               <p>
-                Your account is registered. To access verified candidate profiles and receive 50 monthly contact credits, select our Gold or Platinum plan below.
+                Your account is registered. To access verified candidate profiles and view direct contact details on approved profiles, select our Gold or Platinum plan below.
               </p>
             </div>
           )}
@@ -703,8 +670,8 @@ export default function MembershipPage() {
                         <span>of full profile<br />access</span>
                       </div>
                       <div>
-                        <strong>{plan.total}</strong>
-                        <span>contact credits<br />in total</span>
+                        <strong>Direct</strong>
+                        <span>contact visibility<br />access</span>
                       </div>
                     </div>
 
@@ -788,7 +755,7 @@ export default function MembershipPage() {
           <div className={styles.faqSectionHeader}>
             <span className={styles.kicker}>Common Inquiries</span>
             <h3 id="faq-heading" style={{ marginTop: '0.6rem' }}>Frequently Asked Questions</h3>
-            <p>Everything you need to know about contact unlocking and membership terms</p>
+            <p>Everything you need to know about contact visibility and membership terms</p>
           </div>
 
           <div className={styles.accordionList}>
@@ -835,13 +802,13 @@ export default function MembershipPage() {
             <article>
               <div className={styles.whyTop}>
                 <div className={styles.featIcon}>
-                  <Zap size={22} />
+                  <ShieldCheck size={22} />
                 </div>
                 <span className={styles.whyNum}>01</span>
               </div>
-              <h3>Zero Repeat Deductions</h3>
+              <h3>Admin-Verified Contacts</h3>
               <p>
-                Once you unlock a verified candidate contact, you can re-view and reference it anytime throughout your membership without consuming an additional credit.
+                All candidate mobile numbers undergo administrative review and privacy control before being made visible to active subscribers.
               </p>
             </article>
 
@@ -852,9 +819,9 @@ export default function MembershipPage() {
                 </div>
                 <span className={styles.whyNum}>02</span>
               </div>
-              <h3>50 Monthly Unlocks</h3>
+              <h3>Direct Contact Access</h3>
               <p>
-                Each 30-day monthly cycle provides a fresh allocation of 50 contact view credits, enabling meaningful family discussions without artificial throttling.
+                Active subscribers enjoy direct telephone and WhatsApp contact visibility across all admin-approved candidate profiles.
               </p>
             </article>
 

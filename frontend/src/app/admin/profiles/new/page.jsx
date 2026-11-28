@@ -836,8 +836,7 @@ export default function NewBrokerProfilePage() {
                   Candidate Biodata Profile Created Successfully!
                 </h2>
                 <p style={{ margin: '0.25rem 0 0', color: '#047857', fontSize: '0.9rem' }}>
-                  Candidate: <strong>{createdProfile.candidateName}</strong> • Reference ID:{' '}
-                  <strong>#{createdProfile._id?.slice(-6).toUpperCase() || 'PRF'}</strong>
+                  Candidate: <strong>{createdProfile.candidateName}</strong>
                 </p>
               </div>
             </div>

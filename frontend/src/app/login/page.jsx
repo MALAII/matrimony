@@ -182,8 +182,8 @@ export default function LoginPage() {
                 <Phone size={18} />
               </div>
               <div>
-                <strong>50 Monthly Unlocks</strong>
-                <span>Transparent monthly contact credits with zero repeat deductions.</span>
+                <strong>Direct Contact Access</strong>
+                <span>Verified contact visibility for active members on approved profiles.</span>
               </div>
             </div>
 

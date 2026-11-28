@@ -24,7 +24,7 @@ const MAX_SEARCH_LENGTH = 100;
  * internal Cloudinary publicId, and audit fields. User is never populated.
  */
 const DIRECTORY_DB_PROJECTION =
-  '_id user source approvalStatus profileStatus candidateName personalDetails communityDetails educationAndProfession familyDetails partnerPreferences profilePhoto.url photos.url photos.isPrimary horoscope createdAt';
+  '_id user source approvalStatus profileStatus candidateName candidatePhone contactVisibilityEnabled personalDetails communityDetails educationAndProfession familyDetails partnerPreferences profilePhoto.url photos.url photos.isPrimary horoscope createdAt';
 
 /**
  * Vedic Rasi bilingual synonym dictionary covering Tamil, Sanskrit, and English representations.
@@ -726,14 +726,24 @@ const buildMemberDirectoryFilter = ({
  * 3. Never returns or leaks any private User fields.
  *
  * @param {object} profileDoc
- * @param {{ isContactUnlocked?: boolean }} [options]
+ * @param {{ viewerHasActiveSubscription?: boolean, isContactUnlocked?: boolean }} [options]
  * @returns {object}
  */
-const toMemberDirectoryDTO = (profileDoc, { isContactUnlocked = false } = {}) => {
+const toMemberDirectoryDTO = (
+  profileDoc,
+  { viewerHasActiveSubscription = false, isContactUnlocked = false } = {}
+) => {
   const raw =
     profileDoc && typeof profileDoc.toObject === 'function'
       ? profileDoc.toObject()
       : profileDoc || {};
+
+  // Strict Contact Visibility Rule:
+  // Mobile number is visible ONLY when:
+  // 1. Profile owner has contact visibility enabled by admin (contactVisibilityEnabled === true).
+  // 2. Viewer has an active subscription and is not in grace period (viewerHasActiveSubscription === true).
+  const adminContactEnabled = Boolean(raw.contactVisibilityEnabled);
+  const isContactVisible = Boolean(adminContactEnabled && viewerHasActiveSubscription);
 
   const personal = raw.personalDetails || {};
   const community = raw.communityDetails || {};
@@ -862,8 +872,15 @@ const toMemberDirectoryDTO = (profileDoc, { isContactUnlocked = false } = {}) =>
       navamsaChartBoxes: Array.isArray(raw.horoscope.navamsaChartBoxes) ? raw.horoscope.navamsaChartBoxes : [],
       attribution: raw.horoscope.attribution || null,
     } : null,
-    contactLocked: true,
-    isContactUnlocked: Boolean(isContactUnlocked),
+    contactLocked: !isContactVisible,
+    isContactUnlocked: isContactVisible,
+    contactVisibility: {
+      isVisible: isContactVisible,
+      reason: isContactVisible
+        ? 'AUTHORIZED'
+        : (!viewerHasActiveSubscription ? 'SUBSCRIPTION_REQUIRED' : 'CONTACT_UNAVAILABLE'),
+    },
+    candidatePhone: isContactVisible && raw.candidatePhone ? String(raw.candidatePhone).trim() : null,
     createdAt: raw.createdAt || null,
   };
 };
@@ -1037,8 +1054,13 @@ const getMemberDirectory = async (req, res, next) => {
       }
     }
 
+    const viewerHasActiveSubscription = Boolean(
+      access && access.accessMode === 'active' && !access.inGracePeriod
+    );
+
     const safeProfiles = eligibleProfiles.map((profile) =>
       toMemberDirectoryDTO(profile, {
+        viewerHasActiveSubscription,
         isContactUnlocked: unlockedProfileIdSet.has(String(profile._id)),
       })
     );
@@ -1141,24 +1163,67 @@ const unlockMemberContactHandler = async (req, res, next) => {
     res.setHeader('Pragma', 'no-cache');
 
     const { profileId } = req.params;
+    if (!profileId || !mongoose.Types.ObjectId.isValid(profileId)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid profile ID format.',
+      });
+    }
 
-    const unlockResult = await unlockCandidateContact({
-      viewerUserId: req.user._id,
-      targetProfileId: profileId,
-    });
+    // 1. Verify viewer active subscription (denied during grace period or after expiry)
+    const access = await checkUserDirectoryAccess(req.user._id);
+    if (!access || access.accessMode !== 'active' || access.inGracePeriod) {
+      return res.status(403).json({
+        success: false,
+        code: access?.inGracePeriod ? 'GRACE_PERIOD_CONTACT_RESTRICTED' : 'SUBSCRIPTION_REQUIRED',
+        message: 'An active subscription is required to view candidate contact numbers.',
+      });
+    }
 
+    // 2. Fetch target profile
+    const profile = await MatrimonialProfile.findById(profileId).select(
+      'candidatePhone candidateName contactVisibilityEnabled approvalStatus profileStatus'
+    );
+
+    if (
+      !profile ||
+      profile.approvalStatus !== 'approved' ||
+      profile.profileStatus !== 'active'
+    ) {
+      return res.status(404).json({
+        success: false,
+        code: 'PROFILE_NOT_FOUND',
+        message: 'Matrimonial profile not found or unavailable.',
+      });
+    }
+
+    // 3. Verify admin contact visibility setting on target profile
+    if (!profile.contactVisibilityEnabled) {
+      return res.status(403).json({
+        success: false,
+        code: 'CONTACT_PRIVACY_RESTRICTED',
+        message: 'Contact details are currently unavailable for this profile.',
+      });
+    }
+
+    if (!profile.candidatePhone) {
+      return res.status(404).json({
+        success: false,
+        code: 'PHONE_NOT_AVAILABLE',
+        message: 'Candidate phone number is not registered for this profile.',
+      });
+    }
+
+    // 4. Both conditions verified: Return verified contact details without credit deduction
     return res.status(200).json({
       success: true,
-      message: unlockResult.alreadyUnlocked
-        ? 'Contact number retrieved (previously unlocked — 0 credits used).'
-        : 'Contact number unlocked successfully (1 credit used).',
+      message: 'Contact details retrieved successfully.',
       data: {
-        profileId: unlockResult.profileId,
-        candidatePhone: unlockResult.candidatePhone,
-        alreadyUnlocked: unlockResult.alreadyUnlocked,
-        creditsCharged: unlockResult.creditsCharged,
-        unlockedAt: unlockResult.unlockedAt,
-        credits: unlockResult.credits,
+        profileId: String(profile._id),
+        candidatePhone: profile.candidatePhone,
+        alreadyUnlocked: true,
+        creditsCharged: 0,
+        isContactVisible: true,
       },
     });
   } catch (err) {
@@ -1278,8 +1343,15 @@ const getMemberCandidateDetails = async (req, res, next) => {
       }
     }
 
-    // Map to safe DTO
-    const safeProfile = toMemberDirectoryDTO(profile, { isContactUnlocked });
+    const viewerHasActiveSubscription = Boolean(
+      access && access.accessMode === 'active' && !access.inGracePeriod
+    );
+
+    // Map to safe DTO enforcing admin visibility and viewer active subscription
+    const safeProfile = toMemberDirectoryDTO(profile, {
+      viewerHasActiveSubscription,
+      isContactUnlocked,
+    });
 
     // Resolve viewer's current monthly credit cycle
     let currentCredits = null;
@@ -1304,8 +1376,8 @@ const getMemberCandidateDetails = async (req, res, next) => {
       subscriptionAccess: {
         accessMode: access.accessMode,
         inGracePeriod: Boolean(access.inGracePeriod),
-        canUnlockContacts: access.accessMode === 'active' && !access.inGracePeriod,
-        contactsHidden: true,
+        canViewContact: viewerHasActiveSubscription && Boolean(profile.contactVisibilityEnabled),
+        contactsHidden: !safeProfile.contactVisibility?.isVisible,
         endDate: access.endDate || null,
         gracePeriodEndDate: access.inGracePeriod ? access.gracePeriodEndDate || null : null,
         credits: currentCredits,

@@ -32,6 +32,7 @@ import {
   inviteBrokerCandidateApi,
   reinviteBrokerCandidateApi,
   updateAdminProfileStatusApi,
+  updateAdminContactVisibilityApi,
 } from '@/lib/api';
 import { AdminProfileEditModal } from '@/components/admin/AdminProfileEditModal';
 import { AdminPhotoManagerModal } from '@/components/admin/AdminPhotoManagerModal';
@@ -191,6 +192,25 @@ export default function AdminProfileDetailPage() {
     });
   };
 
+  // Handle Contact Visibility Toggle
+  const handleToggleContactVisibility = () => {
+    if (!profile || processing) return;
+    const nextVal = !profile.contactVisibilityEnabled;
+    const actionLabel = nextVal ? 'Enable Contact Visibility' : 'Disable Contact Visibility';
+    setModalState({
+      open: true,
+      action: 'contact-visibility-toggle',
+      targetStatus: nextVal,
+      title: actionLabel,
+      message: nextVal
+        ? `Are you sure you want to enable contact visibility for "${profile.candidateName || 'Candidate'}"? Active subscribers will be able to view their direct mobile number.`
+        : `Are you sure you want to disable contact visibility for "${profile.candidateName || 'Candidate'}"? Their mobile number will be immediately hidden from all members.`,
+      confirmText: `Yes, ${nextVal ? 'Enable' : 'Disable'}`,
+      confirmColor: nextVal ? '#16a34a' : '#d97706',
+      inputVal: '',
+    });
+  };
+
   // Handle Approval Action
   const handleApproval = (status) => {
     if (!profile || processing) return;
@@ -267,6 +287,25 @@ export default function AdminProfileDetailPage() {
         }
       } catch {
         setActionFeedback({ type: 'error', text: 'Network error updating profile status.' });
+      } finally {
+        setProcessing(false);
+      }
+    } else if (action === 'contact-visibility-toggle') {
+      const nextVal = Boolean(targetStatus);
+      const actionLabel = nextVal ? 'enabled' : 'disabled';
+      setProcessing(true);
+      setActionFeedback({ type: '', text: '' });
+      try {
+        const res = await updateAdminContactVisibilityApi(profile._id, nextVal);
+        if (res.success) {
+          setActionFeedback({ type: 'success', text: `Contact visibility successfully ${actionLabel}.` });
+          setProfile((prev) => ({ ...prev, contactVisibilityEnabled: nextVal }));
+          setModalState({ open: false, action: '', title: '', message: '' });
+        } else {
+          setActionFeedback({ type: 'error', text: res.message || 'Failed to update contact visibility.' });
+        }
+      } catch {
+        setActionFeedback({ type: 'error', text: 'Network error updating contact visibility.' });
       } finally {
         setProcessing(false);
       }
@@ -365,7 +404,6 @@ export default function AdminProfileDetailPage() {
   const pp = profile.partnerPreferences || {};
   const age = calculateAge(pd.dateOfBirth);
   const candidateName = profile.candidateName || u?.name || 'Candidate';
-  const candidateIdCode = profile.profileId || (profile._id ? `TM-${profile._id.slice(-6).toUpperCase()}` : 'TM-PROFILE');
   const photoUrl = profile.profilePhoto?.url;
   const photoCount = Array.isArray(profile.photos) && profile.photos.length > 0 ? profile.photos.length : photoUrl ? 1 : 0;
   const isInactive = profile.profileStatus === 'inactive';
@@ -461,7 +499,6 @@ export default function AdminProfileDetailPage() {
                 <h1 style={{ fontSize: '1.4rem', margin: 0, color: 'var(--a-ink)', fontFamily: 'var(--font-serif)' }}>
                   {candidateName}
                 </h1>
-                <span className="adm-tag-id" style={{ fontSize: '0.78rem' }}>#{candidateIdCode}</span>
                 <span className={`adm-tag-gender ${pd.gender === 'Female' ? 'female' : pd.gender === 'Male' ? 'male' : ''}`} style={{ fontSize: '0.72rem' }}>
                   {pd.gender === 'Female' ? 'Bride' : pd.gender === 'Male' ? 'Groom' : (pd.gender || 'Profile')}
                   {age ? ` • ${age} yrs` : ''}
@@ -508,6 +545,29 @@ export default function AdminProfileDetailPage() {
               title="Manage gallery photos"
             >
               <Camera size={14} /> Photos ({photoCount})
+            </button>
+
+            {/* Contact Visibility Toggle */}
+            <button
+              type="button"
+              onClick={handleToggleContactVisibility}
+              disabled={processing}
+              className="adm-act-btn"
+              style={{
+                padding: '0.5rem 0.95rem',
+                fontSize: '0.82rem',
+                color: profile.contactVisibilityEnabled ? '#15803d' : '#92400e',
+                borderColor: profile.contactVisibilityEnabled ? '#86efac' : '#fed7aa',
+                backgroundColor: profile.contactVisibilityEnabled ? '#f0fdf4' : '#fffbeb',
+              }}
+              title={
+                profile.contactVisibilityEnabled
+                  ? 'Click to hide contact number from subscribers'
+                  : 'Click to make contact number visible to active subscribers'
+              }
+            >
+              <Phone size={14} />
+              {profile.contactVisibilityEnabled ? 'Disable Contact' : 'Enable Contact'}
             </button>
 
             {/* Deactivate / Activate Button (Instead of Delete) */}
@@ -607,6 +667,29 @@ export default function AdminProfileDetailPage() {
             <span style={{ fontSize: '0.68rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--a-muted)', display: 'block' }}>Candidate Account</span>
             <div style={{ marginTop: '0.35rem', fontWeight: 600, fontSize: '0.88rem', color: 'var(--a-ink)' }}>
               {u ? u.name : profile.candidateEmail ? 'Pending Setup' : 'Unlinked Candidate'}
+            </div>
+          </div>
+          <div className="adm-card" style={{ padding: '0.85rem 1rem' }}>
+            <span style={{ fontSize: '0.68rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--a-muted)', display: 'block' }}>Contact Visibility</span>
+            <div style={{ marginTop: '0.35rem', fontWeight: 600, fontSize: '0.88rem', color: profile.contactVisibilityEnabled ? '#16a34a' : '#d97706', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
+              <span>{profile.contactVisibilityEnabled ? '● Visible (Subscribers)' : '● Hidden (Privacy)'}</span>
+              <button
+                type="button"
+                onClick={handleToggleContactVisibility}
+                disabled={processing}
+                style={{
+                  fontSize: '0.72rem',
+                  padding: '0.2rem 0.5rem',
+                  borderRadius: 4,
+                  border: '1px solid currentColor',
+                  background: 'transparent',
+                  color: 'inherit',
+                  cursor: 'pointer',
+                  fontWeight: 600,
+                }}
+              >
+                {profile.contactVisibilityEnabled ? 'Hide' : 'Enable'}
+              </button>
             </div>
           </div>
         </div>

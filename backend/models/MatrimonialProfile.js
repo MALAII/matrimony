@@ -104,6 +104,13 @@ const matrimonialProfileSchema = new mongoose.Schema(
       trim: true,
       maxlength: [25, 'Candidate phone cannot exceed 25 characters'],
     },
+    // Admin-controlled phone number visibility. Defaults strictly to false (Hidden).
+    // Can only be revealed if contactVisibilityEnabled is true AND viewing member has active subscription.
+    contactVisibilityEnabled: {
+      type: Boolean,
+      default: false,
+      index: true,
+    },
 
     // 1. Personal Details
     personalDetails: {

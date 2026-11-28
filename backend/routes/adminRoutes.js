@@ -33,6 +33,7 @@ const {
   updateProfileApproval,
   updateAdminProfile,
   updateAdminProfileStatus,
+  updateAdminContactVisibility,
   deleteAdminProfile,
   uploadAdminBrokerPhoto,
   inviteBrokerCandidate,
@@ -197,6 +198,7 @@ router.patch(
  */
 router.get('/profiles/:id', protect, adminOnly, getAdminProfileDetail);
 router.patch('/profiles/:id/status', protect, adminOnly, updateAdminProfileStatus);
+router.patch('/profiles/:id/contact-visibility', protect, adminOnly, updateAdminContactVisibility);
 router.patch('/profiles/:id', protect, adminOnly, updateAdminProfile);
 router.delete('/profiles/:id', protect, adminOnly, deleteAdminProfile);
 

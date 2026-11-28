@@ -265,7 +265,7 @@ export default function AdminDashboardPage() {
           icon={Unlock}
           label="Contacts unlocked (30 days)"
           value={t.unlocks30 || 0}
-          hint="Credit usage"
+          hint="Contact access"
           spark={(s?.unlocks || []).slice(-14).map((d) => d.value)}
         />
         <Kpi

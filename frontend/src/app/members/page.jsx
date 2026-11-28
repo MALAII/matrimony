@@ -18,14 +18,12 @@ import {
   Coins,
   Compass,
   Copy,
-  CreditCard,
   Eye,
   FileText,
   GraduationCap,
   Handshake,
   Heart,
   Hourglass,
-  KeyRound,
   Landmark,
   Languages,
   Layers,
@@ -46,7 +44,7 @@ import {
   ZoomIn,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
-import { getMemberDirectoryApi, unlockMemberContactApi } from '@/lib/api';
+import { getMemberDirectoryApi } from '@/lib/api';
 import styles from './members.module.css';
 
 const RASI_OPTIONS = [
@@ -199,10 +197,9 @@ export default function MemberDirectoryPage() {
   const router = useRouter();
   const { currentUser } = useAuth();
 
-  // Directory data, credit summary & pagination
+  // Directory data & pagination
   const [profiles, setProfiles] = useState([]);
   const [subscriptionAccess, setSubscriptionAccess] = useState(null);
-  const [creditSummary, setCreditSummary] = useState(null);
   const [pagination, setPagination] = useState({ page: 1, limit: 12, totalRecords: 0, totalPages: 1 });
 
   // Shortlist & photo lightbox zoom state
@@ -225,11 +222,6 @@ export default function MemberDirectoryPage() {
       return next;
     });
   };
-
-  // Per-card contact unlock state
-  const [unlockingByProfileId, setUnlockingByProfileId] = useState({});
-  const [unlockedContactsByProfileId, setUnlockedContactsByProfileId] = useState({});
-  const [unlockErrorByProfileId, setUnlockErrorByProfileId] = useState({});
 
   // Search & filters
   const [searchTerm, setSearchTerm] = useState('');
@@ -266,7 +258,6 @@ export default function MemberDirectoryPage() {
         if (res.status === 401) {
           setProfiles([]);
           setSubscriptionAccess(null);
-          setCreditSummary(null);
           setAccessDenialCode('UNAUTHENTICATED');
           setAccessDenialMessage('Please sign in or register for a free account to browse matching matrimonial profiles.');
           setLoading(false);
@@ -276,7 +267,6 @@ export default function MemberDirectoryPage() {
         if (res.status === 403) {
           setProfiles([]);
           setSubscriptionAccess(res.subscriptionAccess || null);
-          setCreditSummary(null);
           setAccessDenialCode(res.code || 'NO_SUBSCRIPTION');
           setAccessDenialMessage(res.message || 'An active subscription is required to browse profiles.');
           setLoading(false);
@@ -288,7 +278,6 @@ export default function MemberDirectoryPage() {
           setAccessDenialMessage('');
           setProfiles(res.data || []);
           setSubscriptionAccess(res.subscriptionAccess || null);
-          setCreditSummary(res.credits || res.subscriptionAccess?.credits || null);
           if (res.pagination) setPagination(res.pagination);
         } else {
           setErrorMessage(res.message || 'Failed to load profiles.');
@@ -421,74 +410,6 @@ export default function MemberDirectoryPage() {
     return list;
   }, [profiles, sortBy]);
 
-  const handleUnlockContact = async (profileId) => {
-    if (!profileId || unlockingByProfileId[profileId]) return;
-
-    setUnlockingByProfileId((prev) => ({ ...prev, [profileId]: true }));
-    setUnlockErrorByProfileId((prev) => {
-      const next = { ...prev };
-      delete next[profileId];
-      return next;
-    });
-
-    try {
-      const res = await unlockMemberContactApi(profileId);
-
-      if (res.status === 401) {
-        router.replace('/login');
-        return;
-      }
-
-      if (res.success && res.data?.candidatePhone) {
-        setUnlockedContactsByProfileId((prev) => ({
-          ...prev,
-          [profileId]: {
-            candidatePhone: res.data.candidatePhone,
-            alreadyUnlocked: Boolean(res.data.alreadyUnlocked),
-            creditsCharged: Number(res.data.creditsCharged ?? 0),
-          },
-        }));
-
-        if (res.data.credits) {
-          setCreditSummary((prev) => ({ ...(prev || {}), ...res.data.credits }));
-        }
-
-        setProfiles((prev) => prev.map((item) => (item.id === profileId ? { ...item, isContactUnlocked: true } : item)));
-      } else {
-        if (res.credits) {
-          setCreditSummary((prev) => ({ ...(prev || {}), ...res.credits }));
-        }
-
-        let contextualMessage = res.message || 'Unable to unlock candidate contact number right now.';
-
-        if (res.code === 'CREDITS_EXHAUSTED') {
-          contextualMessage = res.message || 'You have used all 50 contact credits for your current monthly cycle.';
-        } else if (res.code === 'PHONE_NOT_AVAILABLE') {
-          contextualMessage = 'Candidate phone number is not available for this profile. No credit was deducted.';
-        } else if (res.code === 'GRACE_PERIOD_CONTACTS_LOCKED' || res.code === 'GRACE_PERIOD_CONTACT_RESTRICTED') {
-          contextualMessage = 'Contact unlocking is disabled during your 7-day grace period. Please renew your subscription.';
-        } else if (
-          res.code === 'NO_SUBSCRIPTION' ||
-          res.code === 'SUBSCRIPTION_EXPIRED' ||
-          res.code === 'SUBSCRIPTION_REQUIRED'
-        ) {
-          contextualMessage = 'An active subscription is required to view candidate contact numbers.';
-        } else if (res.code === 'PROFILE_NOT_FOUND' || res.code === 'PROFILE_NOT_ELIGIBLE') {
-          contextualMessage = 'This profile is no longer active or eligible for contact unlocking. No credit was deducted.';
-        }
-
-        setUnlockErrorByProfileId((prev) => ({ ...prev, [profileId]: contextualMessage }));
-      }
-    } catch {
-      setUnlockErrorByProfileId((prev) => ({
-        ...prev,
-        [profileId]: 'Network error while unlocking contact. Please try again.',
-      }));
-    } finally {
-      setUnlockingByProfileId((prev) => ({ ...prev, [profileId]: false }));
-    }
-  };
-
   /* ------------------------------------------------------------------ */
   /* Access denied views                                                */
   /* ------------------------------------------------------------------ */
@@ -515,14 +436,14 @@ export default function MemberDirectoryPage() {
               ? 'Sign in with your account or register free to discover auspicious profiles across Tamil Nadu and South India with full privacy safeguards.'
               : isExpired
               ? accessDenialMessage ||
-                'Your subscription has expired. Renew your plan to unlock contact credentials and browse full biodata.'
+                'Your subscription has expired. Renew your plan to view contact credentials and browse full biodata.'
               : accessDenialMessage ||
-                'Subscribe to a 3-month or 6-month royal plan to unlock direct contact access and astrological porutham details.'}
+                'Subscribe to a 3-month or 6-month royal plan to access direct contacts and astrological porutham details.'}
           </p>
           <ul className={styles.gateList}>
             <li><CheckCircle2 size={16} aria-hidden="true" color="var(--gold)" /> Exhaustive Biodata with Vedic Astrology &amp; Sibling Breakdown</li>
-            <li><CheckCircle2 size={16} aria-hidden="true" color="var(--gold)" /> 50 Contact Credits every 30 days</li>
-            <li><CheckCircle2 size={16} aria-hidden="true" color="var(--gold)" /> Golden Privacy Shield: Phones protected until explicitly unlocked</li>
+            <li><CheckCircle2 size={16} aria-hidden="true" color="var(--gold)" /> Direct Contact Visibility for Verified Profiles</li>
+            <li><CheckCircle2 size={16} aria-hidden="true" color="var(--gold)" /> Golden Privacy Shield: Admin-controlled phone confidentiality</li>
           </ul>
           <div className={styles.gateActions}>
             {isUnauthenticated ? (
@@ -546,9 +467,6 @@ export default function MemberDirectoryPage() {
 
   const isActiveAccess = subscriptionAccess?.accessMode === 'active';
   const isGraceAccess = Boolean(subscriptionAccess?.inGracePeriod);
-  const remaining = creditSummary?.creditsRemaining ?? 0;
-  const allocated = creditSummary?.creditsAllocated ?? 50;
-  const creditPct = allocated > 0 ? Math.max(0, Math.min(100, (remaining / allocated) * 100)) : 0;
 
   const filterPanel = (
     <form onSubmit={handleApplyFilters} className={styles.filterForm}>
@@ -748,33 +666,6 @@ export default function MemberDirectoryPage() {
             <h1>உண்மையான வரன்கள் — Browse Matches</h1>
             <p>தமிழ்நாட்டில் மிகவும் நம்பகரமான திருமணத்தகவல் சேவை. மதம், ஜாதி, எல்லை கடந்து இணைக்கும் உண்மையான உறவுகள்.</p>
           </div>
-
-          {isActiveAccess && creditSummary && (
-            <aside className={styles.credits} role="region" aria-label="Monthly contact credits">
-              <div className={styles.creditsTop}>
-                <span><CreditCard size={16} aria-hidden="true" /> Contact Credits</span>
-                {creditSummary.cycleNumber && (
-                  <em>
-                    Cycle {creditSummary.cycleNumber}
-                    {creditSummary.totalCycles ? ` of ${creditSummary.totalCycles}` : ''}
-                  </em>
-                )}
-              </div>
-              <div className={styles.creditsNum}>
-                <strong>{remaining}</strong>
-                <span>/ {allocated} Available</span>
-              </div>
-              <div className={styles.bar} aria-hidden="true">
-                <i style={{ width: `${creditPct}%` }} />
-              </div>
-              <p>
-                {creditSummary.cycleStart && creditSummary.cycleEnd
-                  ? `Resets on ${formatDateDisplay(creditSummary.cycleEnd)}`
-                  : 'Monthly credits reset every 30 days'}
-                {' · '}{creditSummary.creditsUsed ?? 0} unlocked this cycle
-              </p>
-            </aside>
-          )}
         </div>
       </header>
 
@@ -785,7 +676,7 @@ export default function MemberDirectoryPage() {
             <div>
               <strong>7-day grace period active.</strong> Your membership term has concluded. You can continue browsing profiles
               {subscriptionAccess.gracePeriodEndDate ? ` until ${formatDateDisplay(subscriptionAccess.gracePeriodEndDate)}` : ''}, but
-              contact unlocking is disabled until renewal.
+              contact details are unavailable until renewal.
               <Link href="/membership"> Renew Membership</Link>
             </div>
           </div>
@@ -956,20 +847,6 @@ export default function MemberDirectoryPage() {
 
                     const displayName = profile.candidateName || 'Candidate';
                     const initial = displayName.charAt(0).toUpperCase();
-
-                    const isUnlocking = Boolean(unlockingByProfileId[profile.id]);
-                    const unlockedInfo = unlockedContactsByProfileId[profile.id] || null;
-                    const unlockError = unlockErrorByProfileId[profile.id] || '';
-                    const isAlreadyUnlocked = Boolean(profile.isContactUnlocked || unlockedInfo);
-                    const creditsExhausted =
-                      !isAlreadyUnlocked &&
-                      creditSummary &&
-                      typeof creditSummary.creditsRemaining === 'number' &&
-                      creditSummary.creditsRemaining <= 0;
-
-                    const candidateRefId =
-                      profile.refId ||
-                      `VM${profile.id ? profile.id.replace(/[^a-zA-Z0-9]/g, '').slice(-6).toUpperCase() : '123456'}`;
 
                     const community = [
                       comm.caste,
@@ -1185,48 +1062,25 @@ export default function MemberDirectoryPage() {
                             <div className={styles.unlockContactCard}>
                               <div className={styles.unlockCardHeader}>
                                 <PhoneCall size={15} aria-hidden="true" />
-                                <span>Unlock Contact Number</span>
+                                <span>Candidate Contact</span>
                               </div>
 
-                              {unlockedInfo ? (
+                              {profile.candidatePhone ? (
                                 <div className={styles.waterPhoneBoxRevealed} role="status" aria-live="polite">
                                   <div className={styles.revealedPhoneDigitsCol}>
-                                    <a href={`tel:${unlockedInfo.candidatePhone}`} className={styles.revealedPhoneNumberLink}>
+                                    <a href={`tel:${profile.candidatePhone}`} className={styles.revealedPhoneNumberLink}>
                                       <Phone size={14} aria-hidden="true" />
-                                      <span className={styles.revealingWaterNumber}>{unlockedInfo.candidatePhone}</span>
+                                      <span className={styles.revealingWaterNumber}>{profile.candidatePhone}</span>
                                     </a>
-                                    <small className={styles.revealedPhoneNote}>
-                                      {unlockedInfo.alreadyUnlocked ? 'Previously unlocked' : 'Contact unlocked · 1 credit'}
+                                    <small className={styles.revealedPhoneNote} style={{ color: '#15803d' }}>
+                                      Verified Contact
                                     </small>
                                   </div>
-                                  <CopyButton value={unlockedInfo.candidatePhone} />
+                                  <CopyButton value={profile.candidatePhone} />
                                 </div>
-                              ) : isActiveAccess ? (
-                                <>
-                                  <button
-                                    type="button"
-                                    onClick={() => handleUnlockContact(profile.id)}
-                                    disabled={isUnlocking || creditsExhausted}
-                                    className={styles.waterPhoneBoxLocked}
-                                    title={isAlreadyUnlocked ? 'Click to reveal candidate contact (Free)' : 'Click to reveal candidate contact (1 Credit)'}
-                                  >
-                                    <div className={styles.waterPhoneDigitsRow} aria-hidden="true">
-                                      <span className={styles.waterBlurredDigits}>+91 98401 28549</span>
-                                    </div>
-
-                                    <div className={styles.waterLockBadge}>
-                                      {isUnlocking ? (
-                                        <span className={styles.lockSpinner} aria-hidden="true" />
-                                      ) : (
-                                        <Lock size={14} aria-hidden="true" />
-                                      )}
-                                    </div>
-                                  </button>
-                                  {unlockError && <p className={styles.unlockError} role="alert">{unlockError}</p>}
-                                </>
                               ) : (
                                 <p className={styles.locked}>
-                                  <Lock size={13} aria-hidden="true" /> Contact unlocking is paused during grace period.
+                                  <Lock size={13} aria-hidden="true" /> Contact details are currently unavailable for this profile.
                                 </p>
                               )}
                             </div>
@@ -1235,7 +1089,7 @@ export default function MemberDirectoryPage() {
                               type="button"
                               className={`${styles.btnShortlist} ${isShortlisted ? styles.btnShortlisted : ''}`}
                               onClick={() => toggleShortlist(profile.id)}
-                              aria-label={isShortlisted ? `Remove ${candidateRefId} from shortlist` : `Add ${candidateRefId} to shortlist`}
+                              aria-label={isShortlisted ? `Remove ${displayName} from shortlist` : `Add ${displayName} to shortlist`}
                             >
                               <Bookmark
                                 size={16}

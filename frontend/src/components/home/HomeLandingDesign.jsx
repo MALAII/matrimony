@@ -8,7 +8,6 @@ import {
   BookUser,
   CalendarClock,
   Crown,
-  Eye,
   Gem,
   Languages,
   Mail,
@@ -16,7 +15,6 @@ import {
   UserRoundPlus,
   Check,
   HeartHandshake,
-  KeyRound,
   Lock,
   Phone,
   PhoneCall,
@@ -32,89 +30,145 @@ const languages = ["தமிழ்", "తెలుగు", "ಕನ್ನಡ", "
 const bottomFeatures = [
   {
     Icon: ShieldCheck,
-    title: "Verified Profiles",
-    tamilTitle: "100% சரிபார்க்கப்பட்ட வரன்கள்",
-    text: "Curated matrimonial profiles verified with genuine family details and biodata.",
+    title: "100% சரிபார்க்கப்பட்ட வரன்கள்",
+    tamilTitle: "Verified Family Profiles",
+    text: "குடும்பப் பின்னணியுடன் உண்மைத்தன்மை உறுதி செய்யப்பட்ட நம்பகமான வரன்கள்.",
   },
   {
     Icon: Lock,
-    title: "Privacy First",
-    tamilTitle: "பாதுகாப்பான தொலைபேசி எண்கள்",
-    text: "Contact numbers remain masked in every view and revealed only with your consent.",
+    title: "பாதுகாப்பான தொலைபேசி எண்கள்",
+    tamilTitle: "Strict Contact Privacy",
+    text: "மணமக்களின் தொலைபேசி எண்கள் எப்போதும் பாதுகாப்பாகவும் ரகசியமாகவும் காக்கப்படும்.",
   },
   {
     Icon: HeartHandshake,
-    title: "Traditional Values",
-    tamilTitle: "பாரம்பரிய கலாச்சார முறை",
-    text: "Rooted in Tamil, Telugu, Kannada and Malayalam cultural customs and horoscope respect.",
+    title: "பாரம்பரிய ஜாதக முறை",
+    tamilTitle: "Vedic Horoscope & Tradition",
+    text: "ராசி, நட்சத்திரம், லக்னம் மற்றும் பாரம்பரிய கலாச்சார விழுமியங்களுக்கு மதிப்பளிக்கும் சேவை.",
   },
   {
     Icon: PhoneCall,
-    title: "Dedicated Support",
-    tamilTitle: "நேரடி அலுவலக வழிகாட்டுதல்",
-    text: "Attentive administrative assistance to guide families through matches smoothly.",
+    title: "நேரடி அலுவலக வழிகாட்டுதல்",
+    tamilTitle: "Ranipet Head Office Support",
+    text: "இராணிப்பேட்டை அலுவலகத்தின் கனிவான ஆலோசனை மற்றும் குடும்ப வழிகாட்டுதல்.",
   },
 ];
 
 const facts = [
-  { Icon: Languages, value: "4", label: "South Indian languages" },
-  { Icon: KeyRound, value: "50", label: "Contact credits per month" },
-  { Icon: Eye, value: "0", label: "Cost to re-view a contact" },
-  { Icon: CalendarClock, value: "7 days", label: "Grace period after expiry" },
+  { Icon: ShieldCheck, value: "100%", label: "சரிபார்க்கப்பட்ட வரன்கள்" },
+  { Icon: UsersRound, value: "50+", label: "தென்னிந்திய சமூகங்கள்" },
+  { Icon: Languages, value: "4", label: "மொழிகள் (தமிழ், தெலுங்கு, கன்னடம், மலையாளம்)" },
+  { Icon: PhoneCall, value: "Ranipet", label: "தலைமை அலுவலகம், தமிழ்நாடு" },
 ];
 
 const features = [
-  { Icon: Lock, title: "Private contact numbers", text: "Phone numbers are masked in every view and revealed only to active members." },
-  { Icon: BookUser, title: "Detailed biodata", text: "Education, career, family background and partner preferences in one profile." },
-  { Icon: UsersRound, title: "Verified candidate profiles", text: "Curated matrimonial profiles verified with genuine biodata and family details." },
-  { Icon: Sparkles, title: "Horoscope support", text: "Generate a traditional horoscope and keep it with the candidate's biodata." },
-  { Icon: ScrollText, title: "Family-first filters", text: "Search the way families do, by community, language and values." },
-  { Icon: HeartHandshake, title: "Rooted in tradition", text: "Built for Tamil, Telugu, Kannada and Malayalam customs and respect." },
+  {
+    Icon: Lock,
+    title: "முழுமையான தனியுரிமை & பாதுகாப்பு",
+    text: "மணமக்கள் மற்றும் குடும்பத்தாரின் தொலைபேசி எண்கள் பொதுவெளியில் காட்டப்படாது; பாதுகாப்பான முறையிலேயே பகிரப்படும்.",
+  },
+  {
+    Icon: BookUser,
+    title: "முழு பயோடேட்டா விவரங்கள்",
+    text: "கல்வி, உத்தியோகம், வருமானம், பூர்வீகம் மற்றும் உடன்பிறந்தோர் விவரங்கள் அனைத்தும் ஒரே பார்வையில்.",
+  },
+  {
+    Icon: UsersRound,
+    title: "உண்மையான குடும்ப வரன்கள்",
+    text: "ஒவ்வொரு வரன் விவரமும் குடும்ப ரீதியாகச் சரிபார்க்கப்பட்ட பின்னரே பதிவிடப்படுகிறது. போலிப் பதிவுகளற்ற தூய சேவை.",
+  },
+  {
+    Icon: Sparkles,
+    title: "பாரம்பரிய ஜாதக பொருத்தம்",
+    text: "ராசி கட்டம், நவாம்சம், நட்சத்திரம், லக்னம் மற்றும் தோஷ விவரங்களுடன் துல்லியமான ஜாதகப் பதிவுகள்.",
+  },
+  {
+    Icon: ScrollText,
+    title: "அனைத்து சமூக வரன்களும்",
+    text: "மதம், ஜாதி, சமூகம், மொழி மற்றும் குடும்ப எதிர்பார்ப்புகளின் அடிப்படையில் உகந்த இணையை எளிதில் தேடலாம்.",
+  },
+  {
+    Icon: HeartHandshake,
+    title: "தென்னிந்தியப் பண்பாடு & வழிகாட்டுதல்",
+    text: "தமிழ், தெலுங்கு, கன்னடம், மலையாளம் ஆகிய பாரம்பரிய முறைகளை மதித்து இராணிப்பேட்டை அலுவலக வழிகாட்டுதலுடன்.",
+  },
 ];
 
 const faqs = [
-  { q: "Is registration free?", a: "Yes. A membership is only needed to browse all profiles and unlock contacts." },
-  { q: "How do contact credits work?", a: "You get 50 credits each monthly cycle. The first unlock costs 1 credit; viewing it again is free." },
-  { q: "Do unused credits carry over?", a: "No. Credits belong to their monthly cycle and do not roll over." },
-  { q: "What happens when a plan ends?", a: "You get a 7-day browsing grace period, and unlocked contacts stay free to view." },
+  {
+    q: "வரன் பதிவு செய்வது இலவசமா?",
+    a: "ஆம். மணமகன் அல்லது மணமகள் சுயவிவரத்தை இலவசமாகப் பதிவு செய்யலாம். அனைத்து வரன்களின் முழு விவரங்களையும் பார்வையிடவும் குடும்பத்தினரைத் தொடர்பு கொள்ளவும் உறுப்பினர் திட்டம் தேவை.",
+  },
+  {
+    q: "வரன்களின் தொலைபேசி எண்கள் எவ்வாறு பாதுகாக்கப்படுகின்றன?",
+    a: "மணமக்கள் மற்றும் குடும்பத்தாரின் தனியுரிமையைக் காக்க, தொலைபேசி எண்கள் பொதுப் பட்டியலில் காட்டப்படுவதில்லை. அலுவலகச் சரிபார்ப்பிற்குப் பிறகு, அனுமதிக்கப்பட்ட வரன்களின் தொடர்பு விவரங்களை உறுப்பினர்கள் பார்வையிடலாம்.",
+  },
+  {
+    q: "உறுப்பினர் அல்லாதவர்கள் தொலைபேசி எண்களைப் பார்க்க முடியுமா?",
+    a: "இல்லை. வரன்களின் தொலைபேசி எண்கள் மிகவும் ரகசியமாகப் பாதுகாக்கப்படுகின்றன. உறுப்பினர் சேவை பெற்றவர்கள் மட்டுமே அனுமதிக்கப்பட்ட வரன்களின் தொடர்பு விவரங்களைக் காண இயலும்.",
+  },
+  {
+    q: "உறுப்பினர் திட்ட காலம் முடிந்த பிறகு என்ன நடக்கும்?",
+    a: "உங்கள் உறுப்பினர் காலம் முடிந்த பிறகும், தொடர்ந்து 7 நாட்கள் வரன்களின் சுயவிவரங்களைப் பார்வையிடலாம். திட்டத்தைப் புதுப்பித்த பிறகு தொடர்பு விவரங்களைத் தொடர்ந்து காணலாம்.",
+  },
 ];
 
 const steps = [
-  { n: "01", Icon: UserRoundPlus, title: "Create a profile", text: "Register free and share your biodata and family details." },
-  { n: "02", Icon: CalendarClock, title: "Choose a plan", text: "Three or six months of full profile browsing access." },
-  { n: "03", Icon: Search, title: "Browse privately", text: "Every phone number stays hidden while you explore." },
-  { n: "04", Icon: KeyRound, title: "Unlock & connect", text: "One credit reveals a contact. Re-viewing is always free." },
+  {
+    n: "01",
+    Icon: UserRoundPlus,
+    title: "இலவச வரன் பதிவு",
+    text: "மணமகன் அல்லது மணமகள் பயோடேட்டா, ஜாதகம் மற்றும் குடும்ப விவரங்களை இலவசமாகப் பதிவு செய்யுங்கள்.",
+  },
+  {
+    n: "02",
+    Icon: CalendarClock,
+    title: "உறுப்பினர் திட்டத் தேர்வு",
+    text: "உங்கள் குடும்பத் தேடலுக்கு ஏற்ற 3 அல்லது 6 மாத உறுப்பினர் சேவையைத் தேர்ந்தெடுக்கவும்.",
+  },
+  {
+    n: "03",
+    Icon: Search,
+    title: "பொருத்தமான வரன் தேடல்",
+    text: "ராசி, நட்சத்திரம், கல்வி, உத்தியோகம் மற்றும் சமூக அடிப்படையில் நம்பகமான வரன்களைப் பார்வையிடுங்கள்.",
+  },
+  {
+    n: "04",
+    Icon: PhoneCall,
+    title: "குடும்பத்துடன் தொடர்பு",
+    text: "பொருத்தமான வரனின் குடும்பத்தினருடன் மரியாதையாகத் தொடர்பு கொண்டு சுப பேச்சுவார்த்தையைத் தொடங்குங்கள்.",
+  },
 ];
 
 const plans = [
   {
-    name: "Gold",
-    term: "3 Months",
-    blurb: "A focused quarter of searching.",
+    name: "Gold • தங்கம்",
+    term: "3 மாதங்கள்",
+    termSub: "3 Months",
+    blurb: "குறுகிய காலத்தில் விரைவான வரன் தேடலுக்கு.",
     Icon: Gem,
-    total: "150",
+    total: "நேரடி",
     points: [
-      "Full candidate profile access",
-      "50 contact credits every month",
-      "1 credit on first view, 0 on repeat views",
-      "Unused monthly credits do not carry forward",
-      "7-day browsing grace period",
+      "சரிபார்க்கப்பட்ட அனைத்து வரன் விவரங்களும்",
+      "தகுதியான வரன்களின் நேரடித் தொடர்பு எண்கள்",
+      "ராசி, நட்சத்திரம் & ஜாதகப் பொருத்த விவரங்கள்",
+      "காலாவதிக்குப் பின் 7 நாட்கள் பார்வை சலுகை",
     ],
   },
   {
-    name: "Platinum",
-    term: "6 Months",
-    blurb: "Unhurried, continuous search.",
+    name: "Platinum • வைரம்",
+    term: "6 மாதங்கள்",
+    termSub: "6 Months",
+    blurb: "அவசரமின்றி நிதானமாக நல்ல வரன் அமைய.",
     Icon: Crown,
-    total: "300",
+    total: "நேரடி",
     featured: true,
     points: [
-      "Full candidate profile access",
-      "50 contact credits every month",
-      "1 credit on first view, 0 on repeat views",
-      "Unused monthly credits do not carry forward",
-      "7-day browsing grace period",
-      "Best value for a longer search",
+      "சரிபார்க்கப்பட்ட அனைத்து வரன் விவரங்களும்",
+      "தகுதியான வரன்களின் நேரடித் தொடர்பு எண்கள்",
+      "ராசி, நட்சத்திரம் & ஜாதகப் பொருத்த விவரங்கள்",
+      "காலாவதிக்குப் பின் 7 நாட்கள் பார்வை சலுகை",
+      "நீண்ட காலத் தேடலுக்கு மிகச் சிறந்த திட்டம்",
     ],
   },
 ];
@@ -195,25 +249,26 @@ export default function HomeLandingDesign({
           <div className={styles.heroText}>
             <span className={styles.heroTrustBadge}>
               <ShieldCheck size={14} aria-hidden="true" />
-              தமிழர்களின் நீண்ட நாள் தேடலுக்கு ஓர் நிரந்தர தீர்வு &bull; TRUSTED MATRIMONY
+              ஸ்ரீ வாராஹி திருமண தகவல் மையம் &bull; இராணிப்பேட்டை
             </span>
             <h1 id="home-title">
-              A Trusted Matrimony for <em>Meaningful Relationships</em>
+              தமிழர்களின் நீண்ட நாள் தேடலுக்கு <em>ஓர் நிரந்தர தீர்வு</em>
             </h1>
             <p>
-              Rooted in South Indian cultural values and sacred traditions. Connecting compatible brides
-              and grooms with authentic biodata, verified family backgrounds, and complete contact privacy.
+              மதம், ஜாதி, எல்லை — எதையும் கடந்து இணைக்கும் உண்மையான உறவுகள். பாரம்பரிய ஜாதக பொருத்தம்,
+              முழுமையான குடும்பப் பின்னணி மற்றும் நம்பகமான தனியுரிமையுடன் உங்கள் இல்லத்திற்கு ஏற்ற
+              மங்கல வரனைத் தேர்ந்தெடுங்கள்.
             </p>
             <div className={styles.actions}>
               <Link href="/register" className={styles.btnPrimary}>
-                Create Free Profile <ArrowRight size={17} aria-hidden="true" />
+                இலவச வரன் பதிவு <ArrowRight size={17} aria-hidden="true" />
               </Link>
               <Link href="/members" className={styles.btnOutline}>
-                Browse Profiles
+                வரன்களைப் பார்க்க
               </Link>
             </div>
             <div className={styles.served}>
-              <span>Serving families in</span>
+              <span>சேவை வழங்கும் மொழிகள் &bull; Languages</span>
               <ul className={styles.langs} aria-label="Languages served">
                 {languages.map((l) => (
                   <li key={l}>{l}</li>
@@ -238,7 +293,7 @@ export default function HomeLandingDesign({
                 <path id="ringPath" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
               </defs>
               <text>
-                <textPath href="#ringPath" textLength="480" lengthAdjust="spacing">VARAGHI MATRIMONY • TRUST • TRADITION • PRIVACY •</textPath>
+                <textPath href="#ringPath" textLength="480" lengthAdjust="spacing">VARAGHI MATRIMONY • TRUST • TRADITION • FAMILY •</textPath>
               </text>
               <circle cx="100" cy="100" r="4" />
             </svg>
@@ -299,14 +354,14 @@ export default function HomeLandingDesign({
       <section className={styles.section} aria-labelledby="why-title">
         <div className={styles.why}>
           <aside className={`${styles.whyIntro} reveal`}>
-            <span className={styles.whyKicker}>Why choose us</span>
-            <h2 id="why-title">Built around what matters to your family</h2>
+            <span className={styles.whyKicker}>எங்கள் தனிச்சிறப்புகள்</span>
+            <h2 id="why-title">குடும்பங்களின் நம்பிக்கையுடன் இணையும் புனித உறவுகள்</h2>
             <p>
-              Matchmaking works best when families feel safe. Every detail of the platform is
-              designed to protect privacy while giving you the full picture of a candidate.
+              விளம்பரங்களுக்கான மேலோட்டமான தளமாக அல்லாமல், தமிழர்களின் பாரம்பரியக் கலாச்சாரம்,
+              ஜாதக நம்பிக்கை மற்றும் குடும்ப கௌரவத்தை மதித்து செயல்படும் உண்மையான திருமண சேவை.
             </p>
             <Link href="/register" className={styles.btnGold}>
-              Create free profile <ArrowRight size={17} aria-hidden="true" />
+              இலவசப் பதிவு செய்க <ArrowRight size={17} aria-hidden="true" />
             </Link>
           </aside>
 
@@ -339,8 +394,8 @@ export default function HomeLandingDesign({
           className={styles.lotusDecoRight}
           aria-hidden="true"
         />
-        <Heading id="how-title" kicker="How it works">
-          Find your match in 4 easy steps
+        <Heading id="how-title" kicker="எளிய வழிமுறை &bull; சுப ஆரம்பம்">
+          நான்கு எளிய படிகளில் மங்கல வரன்
         </Heading>
         <ol className={styles.steps}>
           {steps.map((s, i) => (
@@ -364,30 +419,31 @@ export default function HomeLandingDesign({
       <section id="privacy" className={styles.privacy} aria-labelledby="privacy-title">
         <div className={styles.privacyInner}>
           <div className="reveal">
-            <span className={styles.kicker}>Privacy by design</span>
+            <span className={styles.kicker}>குடும்பத் தனியுரிமை &amp; பாதுகாப்பு</span>
             <h2 id="privacy-title">
-              Your privacy is our priority
+              மணமக்களின் தகவலும் பாதுகாப்பும் எங்கள் முதல் கடமை
             </h2>
             <p>
-              Contact details never appear in public views. Only active members can reveal
-              a number, and only by using a monthly credit.
+              மணமகள் மற்றும் மணமகன் குடும்பத்தாரின் தொலைபேசி எண்கள் எந்தவொரு பொதுப் பட்டியலிலும்
+              வெளியிடப்படாது. குடும்ப கௌரவத்தைப் பேணும் வகையில் பாதுகாப்பான முறையிலேயே தொடர்பு
+              விவரங்கள் பகிரப்படுகின்றன.
             </p>
             <ul className={styles.points}>
-              <li><span><ShieldCheck size={16} aria-hidden="true" /></span> Masked in every candidate view</li>
-              <li><span><KeyRound size={16} aria-hidden="true" /></span> Unlocked with monthly credits</li>
-              <li><span><Check size={16} aria-hidden="true" /></span> Re-viewing costs nothing, ever</li>
+              <li><span><ShieldCheck size={16} aria-hidden="true" /></span> பொதுப் பார்வையில் தொலைபேசி எண்கள் மறைக்கப்படும்</li>
+              <li><span><Lock size={16} aria-hidden="true" /></span> அலுவலகச் சரிபார்ப்பிற்குப் பிறகே தொடர்பு அனுமதி</li>
+              <li><span><Check size={16} aria-hidden="true" /></span> பெண் வரன்கள் மற்றும் குடும்பத்தினருக்கு 100% பாதுகாப்பு</li>
             </ul>
           </div>
 
           <div className={`${styles.lockCard} reveal`} aria-hidden="true">
-            <span className={styles.lockLabel}>Contact</span>
+            <span className={styles.lockLabel}>தொடர்பு எண் பாதுகாப்பு</span>
             <div className={styles.lockNumber}>
               <Phone size={18} />
               <span>+91 98••• ••210</span>
               <Lock size={16} />
             </div>
             <div className={styles.lockBtn}>
-              <KeyRound size={16} /> Unlock · 1 credit
+              <ShieldCheck size={16} /> 100% குடும்பப் பாதுகாப்பு உறுதி
             </div>
           </div>
         </div>
@@ -395,8 +451,8 @@ export default function HomeLandingDesign({
 
       {/* ----------------------------- MEMBERSHIP ----------------------------- */}
       <section id="membership" className={styles.section} aria-labelledby="plans-title">
-        <Heading id="plans-title" kicker="Membership">
-          Choose how long you search
+        <Heading id="plans-title" kicker="உறுப்பினர் சேவை">
+          உங்கள் தேடலுக்கு ஏற்ற உறுப்பினர் திட்டம்
         </Heading>
         <div className={styles.plans}>
           {plans.map((p, i) => (
@@ -405,7 +461,7 @@ export default function HomeLandingDesign({
               className={`${styles.plan} ${p.featured ? styles.planFeatured : ""} reveal`}
               style={{ transitionDelay: `${i * 90}ms` }}
             >
-              {p.featured && <span className={styles.tag}>Most popular</span>}
+              {p.featured && <span className={styles.tag}>அதிகம் விரும்பப்படும் திட்டம்</span>}
               <header className={styles.planHead}>
                 <span className={styles.planIcon}><p.Icon size={24} strokeWidth={1.6} aria-hidden="true" /></span>
                 <div>
@@ -417,11 +473,11 @@ export default function HomeLandingDesign({
               <div className={styles.planBody}>
                 <div className={styles.planTerm}>
                   <strong>{p.term}</strong>
-                  <span>membership</span>
+                  <span>உறுப்பினர் சேவை<br />({p.termSub})</span>
                 </div>
                 <div className={styles.planCredits}>
                   <strong>{p.total}</strong>
-                  <span>contact credits<br />in total</span>
+                  <span>குடும்பத் தொடர்பு<br />வசதி</span>
                 </div>
               </div>
 
@@ -434,15 +490,15 @@ export default function HomeLandingDesign({
               </ul>
 
               <div className={styles.planFoot}>
-                <p className={styles.price}>Pricing announced soon</p>
+                <p className={styles.price}>கட்டண விவரம் விரைவில் அறிவிக்கப்படும்</p>
                 <Link href="/register" className={p.featured ? styles.btnGold : styles.btnPrimary}>
-                  Get started <ArrowRight size={16} aria-hidden="true" />
+                  இன்றே தொடங்குங்கள் <ArrowRight size={16} aria-hidden="true" />
                 </Link>
               </div>
             </article>
           ))}
         </div>
-        <p className={styles.note}>Registration is free. Online payments open once pricing is finalised.</p>
+        <p className={styles.note}>பதிவு முற்றிலும் இலவசம். ஆன்லைன் கட்டண வசதி விரைவில் பயன்பாட்டிற்கு வரும்.</p>
       </section>
 
       {/* ------------------------------- FAQ ------------------------------- */}
@@ -462,12 +518,15 @@ export default function HomeLandingDesign({
         <div className={`${styles.section} ${styles.faqSection}`}>
           <div className={styles.faqWrap}>
             <aside className={`${styles.faqIntro} reveal`}>
-              <span className={styles.kicker}>FAQ</span>
-              <h2 id="faq-title">Frequently asked questions</h2>
-              <p>Everything you need to know about registration, credits and memberships.</p>
+              <span className={styles.kicker}>அடிக்கடி கேட்கப்படும் கேள்விகள்</span>
+              <h2 id="faq-title">குடும்பங்களின் பொதுவான சந்தேகங்கள்</h2>
+              <p>வரன் பதிவு, ஜாதக விவரம், பாதுகாப்பு மற்றும் உறுப்பினர் சேவை குறித்த முக்கியத் தகவல்கள்.</p>
               <div className={styles.faqHelp}>
                 <Mail size={18} aria-hidden="true" />
-                <span>Registration is free, so you can explore the platform at your own pace before choosing a plan.</span>
+                <span>
+                  பதிவு செய்வது முற்றிலும் இலவசம். முதலில் வரன்களைப் பார்வையிட்டு, உங்கள் குடும்பத்திற்கு
+                  மனநிறைவு ஏற்பட்ட பின் உறுப்பினர் திட்டத்தைத் தேர்வு செய்யலாம்.
+                </span>
               </div>
             </aside>
             <div className={styles.faq}>
@@ -493,24 +552,24 @@ export default function HomeLandingDesign({
                 className={styles.ctaEmblem}
               />
             </div>
-            <span className={styles.whyKicker}>Get started today</span>
-            <h2 id="cta-title">Begin your story with a trusted match.</h2>
+            <span className={styles.whyKicker}>மங்கல வாழ்க்கை மலர</span>
+            <h2 id="cta-title">உங்கள் குடும்பத்திற்கான மங்கல வரனை இன்றே தேடுங்கள்</h2>
             <p>
-              Create your free profile in minutes. Browse privately, unlock contacts only when
-              you are ready, and take every step at your family&apos;s pace.
+              சில நிமிடங்களில் இலவசமாகப் பதிவு செய்யுங்கள். பாரம்பரிய ஜாதகம், குடும்பப் பின்னணி மற்றும்
+              முழுப் பாதுகாப்புடன் உங்கள் இல்லத்திற்கு ஏற்ற வாழ்க்கைத் துணையை அமைத்திடுங்கள்.
             </p>
             <div className={styles.ctaActions}>
               <Link href="/register" className={styles.btnGold}>
-                Create free profile <ArrowRight size={17} aria-hidden="true" />
+                இலவசப் பதிவு செய்க <ArrowRight size={17} aria-hidden="true" />
               </Link>
               <Link href="/login" className={styles.btnGhost}>
-                Member sign in
+                உறுப்பினர் நுழைவு (Sign In)
               </Link>
             </div>
             <ul className={styles.ctaPoints}>
-              <li><Check size={15} aria-hidden="true" /> Free to register</li>
-              <li><Check size={15} aria-hidden="true" /> Private contact numbers</li>
-              <li><Check size={15} aria-hidden="true" /> No obligation</li>
+              <li><Check size={15} aria-hidden="true" /> இலவசப் பதிவு</li>
+              <li><Check size={15} aria-hidden="true" /> பாதுகாப்பான தொலைபேசி எண்கள்</li>
+              <li><Check size={15} aria-hidden="true" /> அலுவலக நேரடி வழிகாட்டுதல்</li>
             </ul>
           </div>
           <div className={styles.ctaPhoto} aria-hidden="true">

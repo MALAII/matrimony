@@ -16,13 +16,11 @@ import {
   Clock,
   Compass,
   Copy,
-  CreditCard,
   ExternalLink,
   GraduationCap,
   Heart,
   Home,
   Hourglass,
-  KeyRound,
   Languages,
   Lock,
   MapPin,
@@ -39,7 +37,7 @@ import {
   X,
   Maximize2,
 } from 'lucide-react';
-import { getMemberCandidateDetailsApi, unlockMemberContactApi } from '@/lib/api';
+import { getMemberCandidateDetailsApi } from '@/lib/api';
 import base from '../members.module.css';
 import s from './detail.module.css';
 
@@ -160,16 +158,12 @@ export default function CandidateDetailPage() {
   // Profile data & Subscription State
   const [profile, setProfile] = useState(null);
   const [subscriptionAccess, setSubscriptionAccess] = useState(null);
-  const [creditSummary, setCreditSummary] = useState(null);
 
   // Photo Gallery State
   const [activePhotoIdx, setActivePhotoIdx] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
-  // Contact Unlock State
-  const [isUnlocking, setIsUnlocking] = useState(false);
-  const [unlockedContact, setUnlockedContact] = useState(null);
-  const [unlockError, setUnlockError] = useState('');
+  // Contact & Phone State
   const [copiedPhone, setCopiedPhone] = useState(false);
 
   // User Actions State
@@ -204,7 +198,6 @@ export default function CandidateDetailPage() {
       if (res.status === 403) {
         setProfile(null);
         setSubscriptionAccess(res.subscriptionAccess || null);
-        setCreditSummary(null);
         setAccessDenialCode(res.code || 'NO_SUBSCRIPTION');
         setAccessDenialMessage(res.message || 'An active subscription is required to browse member profiles.');
         setLoading(false);
@@ -231,7 +224,6 @@ export default function CandidateDetailPage() {
 
       setProfile(res.data || null);
       setSubscriptionAccess(res.subscriptionAccess || null);
-      setCreditSummary(res.credits || res.subscriptionAccess?.credits || null);
       setActivePhotoIdx(0);
     } catch {
       setErrorMessage('Network connection error while loading candidate details.');
@@ -243,37 +235,6 @@ export default function CandidateDetailPage() {
   useEffect(() => {
     fetchProfileDetails();
   }, [fetchProfileDetails]);
-
-  // Unlock Contact Handler
-  const handleUnlockContact = async () => {
-    if (!profileId || isUnlocking) return;
-
-    setIsUnlocking(true);
-    setUnlockError('');
-
-    try {
-      const res = await unlockMemberContactApi(profileId);
-
-      if (res.success && res.data) {
-        setUnlockedContact({
-          candidatePhone: res.data.candidatePhone,
-          alreadyUnlocked: Boolean(res.data.alreadyUnlocked),
-          creditsCharged: res.data.creditsCharged,
-          unlockedAt: res.data.unlockedAt,
-        });
-
-        if (res.data.credits) {
-          setCreditSummary(res.data.credits);
-        }
-      } else {
-        setUnlockError(res.message || 'Failed to unlock contact details.');
-      }
-    } catch {
-      setUnlockError('Network error while unlocking contact details.');
-    } finally {
-      setIsUnlocking(false);
-    }
-  };
 
   // Copy Phone Number
   const handleCopyPhone = async (num) => {
@@ -316,12 +277,8 @@ export default function CandidateDetailPage() {
     subscriptionAccess && subscriptionAccess.accessMode === 'active' && !subscriptionAccess.inGracePeriod
   );
   const isInGracePeriod = Boolean(subscriptionAccess?.inGracePeriod);
-  const isAlreadyUnlocked = Boolean(profile?.isContactUnlocked || unlockedContact);
-  const creditsExhausted =
-    !isAlreadyUnlocked &&
-    creditSummary &&
-    typeof creditSummary.creditsRemaining === 'number' &&
-    creditSummary.creditsRemaining <= 0;
+  const candidatePhone = profile?.candidatePhone || null;
+  const isContactVisible = Boolean(candidatePhone && profile?.contactVisibility?.isVisible !== false);
 
   /* ------------------------------ State Screens ------------------------------ */
   if (!loading && accessDenialCode) {
@@ -430,10 +387,7 @@ export default function CandidateDetailPage() {
 
   const displayName = profile.candidateName || 'Candidate';
   const initial = displayName.charAt(0).toUpperCase();
-  const candidateIdShort = profile.id ? profile.id.slice(-6).toUpperCase() : 'PRF';
   const hasAge = p.age !== null && p.age !== undefined;
-  const remaining = creditSummary?.creditsRemaining;
-  const allocated = creditSummary?.creditsAllocated || 50;
 
   // Photo list resolution
   const candidatePhotos =
@@ -479,12 +433,6 @@ export default function CandidateDetailPage() {
             >
               <Share2 size={15} /> Share
             </button>
-            {creditSummary && typeof remaining === 'number' && (
-              <span className={s.creditChip} title="Monthly contact view credits remaining">
-                <CreditCard size={14} aria-hidden="true" />
-                <strong>{remaining}</strong> / {allocated} Credits
-              </span>
-            )}
           </div>
         </nav>
 
@@ -518,7 +466,7 @@ export default function CandidateDetailPage() {
               {subscriptionAccess?.gracePeriodEndDate
                 ? ` until ${formatDateDisplay(subscriptionAccess.gracePeriodEndDate)}`
                 : ''}
-              , but contact unlocking is paused until renewal.
+              , but candidate contact details remain unavailable until plan renewal.
               <Link href="/membership"> Renew membership</Link>
             </div>
           </div>
@@ -529,7 +477,6 @@ export default function CandidateDetailPage() {
           <div className={s.heroHeaderRow}>
             <div>
               <div className={s.heroIdRow}>
-                <span className={s.profileIdTag}>ID: SH-{candidateIdShort}</span>
                 <span className={s.verifiedBadge}>
                   <BadgeCheck size={14} /> Verified Matrimonial Biodata
                 </span>
@@ -670,25 +617,23 @@ export default function CandidateDetailPage() {
                 <div>
                   <h3>Candidate Direct Contact</h3>
                   <p>
-                    {unlockedContact
-                      ? 'Contact credentials verified.'
-                      : isAlreadyUnlocked
-                      ? 'Already unlocked. Viewing is free.'
-                      : 'Requires 1 credit to view direct phone.'}
+                    {isContactVisible
+                      ? 'Verified candidate mobile contact'
+                      : 'Confidential Matrimonial Record'}
                   </p>
                 </div>
               </div>
 
-              {/* Contact Unlocked State */}
-              {unlockedContact ? (
+              {/* State 1: Contact Visible (Admin Enabled + Active Viewer Subscription) */}
+              {isContactVisible ? (
                 <div className={s.unlockedPhoneBox}>
                   <div className={s.phoneRow}>
-                    <a href={`tel:${unlockedContact.candidatePhone}`} className={s.phoneLink}>
-                      <Phone size={18} /> <span>{unlockedContact.candidatePhone}</span>
+                    <a href={`tel:${candidatePhone}`} className={s.phoneLink}>
+                      <Phone size={18} /> <span>{candidatePhone}</span>
                     </a>
                     <button
                       type="button"
-                      onClick={() => handleCopyPhone(unlockedContact.candidatePhone)}
+                      onClick={() => handleCopyPhone(candidatePhone)}
                       className={s.btnTopAction}
                       style={{ padding: '0.35rem 0.65rem' }}
                       title="Copy phone"
@@ -696,18 +641,12 @@ export default function CandidateDetailPage() {
                       {copiedPhone ? <Check size={14} color="#15803d" /> : <Copy size={14} />}
                     </button>
                   </div>
-                  <div className={s.unlockedCreditNote}>
-                    <Check size={13} />
-                    {unlockedContact.alreadyUnlocked
-                      ? 'Previously unlocked · 0 credits deducted'
-                      : 'Contact unlocked · 1 credit deducted'}
-                  </div>
                   <div className={s.contactActionButtons}>
-                    <a href={`tel:${unlockedContact.candidatePhone}`} className={s.btnCall}>
+                    <a href={`tel:${candidatePhone}`} className={s.btnCall}>
                       <Phone size={14} /> Call Candidate
                     </a>
                     <a
-                      href={`https://wa.me/${unlockedContact.candidatePhone.replace(/[^0-9]/g, '')}`}
+                      href={`https://wa.me/${candidatePhone.replace(/[^0-9]/g, '')}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className={s.btnWhatsapp}
@@ -717,45 +656,24 @@ export default function CandidateDetailPage() {
                   </div>
                 </div>
               ) : isActiveAccess ? (
-                <>
-                  {/* Sleek Golden Blurred Phone Contact Card */}
-                  <div className={s.unifiedGoldenContactCard}>
-                    <div className={s.goldenBlurHead}>
-                      <span className={s.goldenBlurLabel}>
-                        <Lock size={13} /> Direct Contact Phone
-                      </span>
-                      <span className={s.goldenBlurCreditCost}>1 Credit</span>
-                    </div>
-
-                    <div className={s.goldenPhoneInteractiveRow}>
-                      <div className={s.goldenRealBlurDigits} title="Locked direct phone number">
-                        <Phone size={15} className={s.goldenPhoneIcon} />
-                        <span className={s.blurryNumberDigits}>+91 98401 78423</span>
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={handleUnlockContact}
-                        disabled={isUnlocking || creditsExhausted}
-                        className={s.btnGoldenUnlockPill}
-                      >
-                        <KeyRound size={14} />
-                        {isUnlocking
-                          ? 'Unlocking...'
-                          : isAlreadyUnlocked
-                          ? 'View Phone (Free)'
-                          : creditsExhausted
-                          ? 'Credits Exhausted'
-                          : 'Reveal Phone'}
-                      </button>
-                    </div>
-                  </div>
-                  {unlockError && <p style={{ color: '#dc2626', fontSize: '0.82rem', margin: '0.4rem 0 0' }}>{unlockError}</p>}
-                </>
+                /* State 2: Active Subscriber, but Contact Visibility not available */
+                <div style={{ background: '#FFF8E9', padding: '1rem', borderRadius: 12, border: '1px solid #E8D3BC', fontSize: '0.86rem', color: '#650D18', lineHeight: 1.5 }}>
+                  <Lock size={15} style={{ display: 'inline', verticalAlign: '-2px', marginRight: 6 }} />
+                  <strong>Contact details are currently unavailable for this profile.</strong>
+                </div>
               ) : (
-                <div style={{ background: '#FFF8E9', padding: '0.85rem', borderRadius: 12, border: '1px solid #E8D3BC', fontSize: '0.82rem', color: '#650D18' }}>
-                  <Lock size={14} style={{ display: 'inline', verticalAlign: '-2px', marginRight: 4 }} />
-                  Contact unlocking is reserved for active subscribed members.
+                /* State 3: Viewer does not have active subscription */
+                <div style={{ background: '#FFF8E9', padding: '1rem', borderRadius: 12, border: '1px solid #E8D3BC', fontSize: '0.86rem', color: '#650D18', lineHeight: 1.5 }}>
+                  <Lock size={15} style={{ display: 'inline', verticalAlign: '-2px', marginRight: 6 }} />
+                  <strong>Contact details are currently unavailable for this profile.</strong>
+                  <p style={{ margin: '0.4rem 0 0', fontSize: '0.78rem', color: '#854d0e' }}>
+                    An active membership is required to view candidate contact numbers.
+                  </p>
+                  <div style={{ marginTop: '0.75rem' }}>
+                    <Link href="/membership" className={base.btnPrimary} style={{ fontSize: '0.82rem', padding: '0.4rem 0.85rem' }}>
+                      View Membership Plans
+                    </Link>
+                  </div>
                 </div>
               )}
 
@@ -873,10 +791,6 @@ export default function CandidateDetailPage() {
                 <div className={s.dataField}>
                   <span className={s.fieldLabel}>Current Residence</span>
                   <span className={s.fieldValue}>{p.location || 'Not specified'}</span>
-                </div>
-                <div className={s.dataField}>
-                  <span className={s.fieldLabel}>Profile Reference ID</span>
-                  <span className={s.fieldValue}>SH-{candidateIdShort}</span>
                 </div>
                 <div className={s.dataField}>
                   <span className={s.fieldLabel}>Verification Status</span>

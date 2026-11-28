@@ -1393,7 +1393,7 @@ export async function getMemberCreditsApi() {
 }
 
 /**
- * Unlock and view a candidate's phone number for a target profile (1 credit on first view, 0 on repeat view)
+ * View a candidate's phone number for a target profile (server checks admin visibility and viewer subscription)
  * @param {string} profileId
  * @returns {Promise<{
  *   success: boolean,
@@ -1433,7 +1433,7 @@ export async function unlockMemberContactApi(profileId) {
       data: result.data || null,
       message:
         result.message ||
-        (res.ok ? 'Contact number unlocked.' : 'Unable to unlock contact number.'),
+        (res.ok ? 'Contact details retrieved successfully.' : 'Unable to retrieve contact details.'),
     };
   } catch (error) {
     return {
@@ -1908,6 +1908,8 @@ async function adminProfileRequest(path, method, body) {
 export const updateAdminProfileApi = (profileId, payload) => adminProfileRequest(profileId, 'PATCH', payload);
 export const updateAdminProfileStatusApi = (profileId, profileStatus) =>
   adminProfileRequest(`${profileId}/status`, 'PATCH', { profileStatus });
+export const updateAdminContactVisibilityApi = (profileId, contactVisibilityEnabled) =>
+  adminProfileRequest(`${profileId}/contact-visibility`, 'PATCH', { contactVisibilityEnabled });
 export const deleteAdminProfileApi = (profileId) => adminProfileRequest(profileId, 'DELETE');
 
 async function adminGet(path, params = {}) {

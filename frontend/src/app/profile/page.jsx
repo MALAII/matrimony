@@ -1924,7 +1924,7 @@ export default function ProfilePage() {
                   <div>
                     <h4 className={styles.shieldTitle}>Strict Golden Shield Privacy Protection</h4>
                     <p className={styles.shieldDesc}>
-                      Your contact number and full address are strictly confidential. They are never published openly on search listings, and can only be unlocked by verified members holding an active contact credit.
+                      Your contact number and full address are strictly confidential. They are never published openly on search listings, and can only be viewed by verified members with an active subscription upon administrative approval.
                     </p>
                   </div>
                 </div>

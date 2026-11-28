@@ -85,7 +85,7 @@ export default function AdminUserDetailPage() {
         </div>
 
         <div className="adm-card">
-          <h2>Contact credits</h2>
+          <h2>Contact credits &amp; unlocks (Historical)</h2>
           {creditCycle ? (
             <dl className="adm-dl">
               <div><dt>This cycle</dt><dd>{shortDate(creditCycle.cycleStart)} → {shortDate(creditCycle.cycleEnd)}</dd></div>

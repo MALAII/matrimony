@@ -733,7 +733,6 @@ export default function AdminProfilesPage() {
                     const photoUrl = p.profilePhoto?.url;
                     const isPendingApproval = p.approvalStatus === 'pending_approval';
                     const isProcessingThis = processingId === p._id;
-                    const candidateCode = p.profileId || (p._id ? `TM-${p._id.slice(-6).toUpperCase()}` : 'TM-PROFILE');
                     const phoneDisplay = p.candidatePhone || p.contactDetails?.phone;
 
                     const formattedCreated = p.createdAt
@@ -790,7 +789,6 @@ export default function AdminProfilesPage() {
                                   {isFemale ? 'Bride' : isMale ? 'Groom' : (p.personalDetails?.gender || 'Profile')}
                                   {age ? ` • ${age} yrs` : ''}
                                 </span>
-                                <span className="adm-tag-id">#{candidateCode}</span>
                               </div>
                               {phoneDisplay && (
                                 <span className="adm-profile-phone">
@@ -891,6 +889,41 @@ export default function AdminProfilesPage() {
                                 <><Pause size={11} /> Deactivate</>
                               )}
                             </button>
+
+                            <div>
+                              {p.contactVisibilityEnabled ? (
+                                <span
+                                  className="badge"
+                                  style={{
+                                    backgroundColor: '#dcfce7',
+                                    color: '#15803d',
+                                    fontSize: '0.67rem',
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    gap: '0.25rem',
+                                    fontWeight: 600,
+                                  }}
+                                  title="Contact number is visible to active subscribers"
+                                >
+                                  <Phone size={10} /> Contact Visible
+                                </span>
+                              ) : (
+                                <span
+                                  className="badge"
+                                  style={{
+                                    backgroundColor: '#f1f5f9',
+                                    color: '#64748b',
+                                    fontSize: '0.67rem',
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    gap: '0.25rem',
+                                  }}
+                                  title="Contact number is hidden from all members"
+                                >
+                                  <Phone size={10} /> Contact Hidden
+                                </span>
+                              )}
+                            </div>
 
                             {u?.accountStatus === 'invited' && (
                               <span className="badge badge-warning" style={{ fontSize: '0.65rem', width: 'fit-content' }}>

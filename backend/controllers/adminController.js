@@ -570,6 +570,7 @@ const createBrokerProfile = async (req, res, next) => {
     delete sanitizedBody.profileStatus;
     delete sanitizedBody.approvedAt;
     delete sanitizedBody.approvedBy;
+    delete sanitizedBody.contactVisibilityEnabled;
 
     // 2. Validate against strict allowlist of editable profile fields
     for (const key of Object.keys(sanitizedBody)) {
@@ -1329,6 +1330,11 @@ const updateAdminProfile = async (req, res, next) => {
         changed++;
       }
     }
+
+    if (typeof body.contactVisibilityEnabled === 'boolean') {
+      profile.contactVisibilityEnabled = body.contactVisibilityEnabled;
+      changed++;
+    }
     for (const group of EDITABLE_GROUPS) {
       const section = body[group];
       if (section && typeof section === 'object' && !Array.isArray(section)) {
@@ -1458,6 +1464,46 @@ const getAdminProfileDetail = async (req, res, next) => {
   }
 };
 
+/**
+ * @route   PATCH /api/admin/profiles/:id/contact-visibility
+ * @desc    Admin toggle of candidate contact visibility (enables/disables viewing phone for active subscribers)
+ * @access  Private (Admin only)
+ */
+const updateAdminContactVisibility = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ success: false, message: 'Invalid profile ID format' });
+    }
+    const { contactVisibilityEnabled } = req.body || {};
+    if (typeof contactVisibilityEnabled !== 'boolean') {
+      return res.status(400).json({
+        success: false,
+        message: 'contactVisibilityEnabled must be a boolean (true or false)',
+      });
+    }
+
+    const profile = await MatrimonialProfile.findById(id);
+    if (!profile) {
+      return res.status(404).json({ success: false, message: 'Matrimonial profile not found' });
+    }
+
+    profile.contactVisibilityEnabled = contactVisibilityEnabled;
+    await profile.save();
+
+    return res.status(200).json({
+      success: true,
+      message: `Contact visibility successfully ${contactVisibilityEnabled ? 'enabled' : 'disabled'}.`,
+      data: {
+        profileId: String(profile._id),
+        contactVisibilityEnabled: profile.contactVisibilityEnabled,
+      },
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
 module.exports = {
   getAdminUsers,
   getAdminUserStats,
@@ -1468,6 +1514,7 @@ module.exports = {
   updateProfileApproval,
   updateAdminProfile,
   updateAdminProfileStatus,
+  updateAdminContactVisibility,
   deleteAdminProfile,
   uploadAdminBrokerPhoto,
   inviteBrokerCandidate,
