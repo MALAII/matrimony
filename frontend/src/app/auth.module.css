@@ -28,13 +28,20 @@
 
   font-family: var(--sans);
   color: var(--ink);
-  background: var(--ivory);
-  min-height: calc(100vh - 106px);
+  background:
+    repeating-linear-gradient(45deg, rgba(162, 13, 22, 0.032) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(-45deg, rgba(184, 128, 27, 0.045) 0 1px, transparent 1px 28px),
+    radial-gradient(ellipse 78% 72% at 50% 48%, rgba(255, 251, 222, 0.78) 0%, rgba(253, 219, 0, 0.36) 56%, rgba(230, 170, 32, 0.62) 100%),
+    linear-gradient(160deg, rgba(255, 244, 170, 0.92) 0%, rgba(250, 210, 56, 0.78) 100%),
+    url('/images/varaghi/ivory-background.jpg') center/cover no-repeat;
+  min-height: 100dvh;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 1rem 1.25rem;
+  padding: 0.5rem 1.25rem 0.65rem;
   position: relative;
+  overflow-x: hidden;
   overflow-y: auto;
   box-sizing: border-box;
   -webkit-font-smoothing: antialiased;
@@ -67,27 +74,123 @@
   outline-offset: 2px;
 }
 
-/* Background ambient light fusions */
-.bgGlowTop {
-  position: absolute;
-  top: -150px;
-  right: -150px;
-  width: 500px;
-  height: 500px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(162, 13, 22, 0.15) 0%, transparent 70%);
+/* Warm traditional background ornaments & top brand header */
+.templeFrame {
+  position: fixed;
+  inset: 12px;
+  border: 1.5px solid rgba(158, 99, 0, 0.28);
+  box-shadow: inset 0 0 0 5px rgba(255, 251, 224, 0.42), inset 0 0 0 6px rgba(162, 13, 22, 0.14);
+  border-radius: 18px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sideMandala {
+  position: fixed;
+  top: 50%;
+  width: clamp(280px, 30vw, 440px);
+  height: auto;
+  pointer-events: none;
+  opacity: 0.18;
+  filter: sepia(1) saturate(2.8) hue-rotate(342deg) brightness(0.76);
+  z-index: 0;
+}
+.sideMandalaLeft { left: -120px; transform: translateY(-50%); }
+.sideMandalaRight { right: -120px; transform: translateY(-50%) scaleX(-1); }
+
+.lotusBloom {
+  position: fixed;
+  bottom: 6px;
+  width: clamp(190px, 19vw, 275px);
+  height: auto;
+  pointer-events: none;
+  opacity: 0.42;
+  filter: saturate(1.25) brightness(0.92);
+  z-index: 0;
+}
+.lotusBloomLeft { left: 10px; }
+.lotusBloomRight { right: 10px; transform: scaleX(-1); }
+
+.goldCorner {
+  position: fixed;
+  width: 56px;
+  height: 56px;
+  pointer-events: none;
+  opacity: 0.78;
+  filter: sepia(1) saturate(2.6) hue-rotate(345deg) brightness(0.78);
+  z-index: 0;
+}
+.goldCornerTL { top: 20px; left: 20px; transform: scaleX(-1); }
+.goldCornerTR { top: 20px; right: 20px; }
+.goldCornerBL { bottom: 20px; left: 20px; transform: scale(-1, -1); }
+.goldCornerBR { bottom: 20px; right: 20px; transform: scaleY(-1); }
+
+.authBrandLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.32rem 0.95rem 0.32rem 0.42rem;
+  margin-bottom: 0.55rem;
+  border-radius: 14px;
+  background: rgba(255, 253, 246, 0.94);
+  border: 1.5px solid #D99A24;
+  box-shadow: 0 10px 26px -10px rgba(101, 13, 24, 0.25);
+  backdrop-filter: blur(8px);
+  text-decoration: none;
+  position: relative;
+  z-index: 2;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.authBrandLink:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px -10px rgba(101, 13, 24, 0.3);
+}
+
+.authBrandLogo {
+  width: 42px;
+  height: 38px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1.5px solid rgba(217, 154, 36, 0.85);
+}
+
+.authBrandTextWrap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: fit-content;
+}
+
+.authBrandName {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  padding-left: 0.06em;
+  color: var(--rose);
+  white-space: nowrap;
+}
+
+.authBrandDivider {
+  display: block;
+  width: 100%;
+  height: 7px;
+  margin: 2px auto 1px;
+  object-fit: fill;
   pointer-events: none;
 }
 
-.bgGlowBottom {
-  position: absolute;
-  bottom: -150px;
-  left: -150px;
-  width: 500px;
-  height: 500px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(217, 154, 36, 0.18) 0%, transparent 70%);
-  pointer-events: none;
+.authBrandTagline {
+  font-family: var(--sans);
+  font-size: 0.63rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--plum);
+  white-space: nowrap;
 }
 
 /* ------------------------------ Split Auth Frame ------------------------------ */
@@ -95,9 +198,9 @@
   width: 100%;
   max-width: 880px;
   background: #ffffff;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  box-shadow: var(--shadow-lg);
+  border: 1.5px solid #E5C250;
+  border-radius: 22px;
+  box-shadow: 0 28px 64px -16px rgba(101, 13, 24, 0.25), 0 0 0 1px rgba(253, 219, 0, 0.4);
   display: grid;
   grid-template-columns: 1fr 1.15fr;
   overflow: hidden;
@@ -110,9 +213,9 @@
   width: 100%;
   max-width: 480px;
   background: #ffffff;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  box-shadow: var(--shadow-lg);
+  border: 1.5px solid #E5C250;
+  border-radius: 22px;
+  box-shadow: 0 28px 64px -16px rgba(101, 13, 24, 0.25), 0 0 0 1px rgba(253, 219, 0, 0.4);
   padding: 1.75rem 2rem;
   position: relative;
   z-index: 1;
@@ -123,11 +226,11 @@
   background: radial-gradient(380px 280px at 100% 0%, rgba(217, 154, 36, 0.35), transparent 70%),
               linear-gradient(160deg, var(--plum), var(--plum-2));
   color: #ffffff;
-  padding: 1.6rem 2rem;
+  padding: 1.15rem 1.7rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 1rem;
+  gap: 0.75rem;
   position: relative;
   overflow: hidden;
 }
@@ -163,10 +266,10 @@
 }
 
 .showcaseSide h2 {
-  font-size: 1.45rem;
+  font-size: 1.34rem;
   color: #ffffff;
-  line-height: 1.25;
-  margin-bottom: 0.35rem;
+  line-height: 1.22;
+  margin-bottom: 0.25rem;
 }
 
 .showcaseSide h2 em {
@@ -176,8 +279,8 @@
 }
 
 .showcaseDesc {
-  font-size: 0.84rem;
-  line-height: 1.45;
+  font-size: 0.81rem;
+  line-height: 1.42;
   color: rgba(255, 255, 255, 0.78);
   margin-bottom: 0;
 }
@@ -185,10 +288,10 @@
 .perksList {
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: 0.5rem;
   margin-top: 0;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
-  padding-top: 0.85rem;
+  padding-top: 0.65rem;
 }
 
 .perkItem {
@@ -226,44 +329,44 @@
 
 /* ------------------------------ Right Side Form Area ------------------------------ */
 .formSide {
-  padding: 1.6rem 2.2rem;
+  padding: 1.1rem 1.85rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
 
 .formHeader {
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.48rem;
 }
 
 .kicker {
   display: inline-block;
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--gold);
-  margin-bottom: 0.15rem;
+  margin-bottom: 0.12rem;
 }
 
 .formTitle {
-  font-size: 1.5rem;
+  font-size: 1.38rem;
   color: var(--plum);
-  line-height: 1.2;
-  margin-bottom: 0.2rem;
+  line-height: 1.18;
+  margin-bottom: 0.15rem;
 }
 
 .formSubtitle {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--muted);
-  line-height: 1.35;
+  line-height: 1.32;
 }
 
 /* ------------------------------ Form Controls ------------------------------ */
 .authForm {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 0.45rem;
 }
 
 /* 2-column row for password & confirm password */
@@ -311,8 +414,8 @@
 
 .input {
   width: 100%;
-  padding: 0.52rem 0.8rem;
-  font-size: 0.88rem;
+  padding: 0.44rem 0.75rem;
+  font-size: 0.86rem;
   font-family: var(--sans);
   border: 1.5px solid var(--line);
   border-radius: 9px;
@@ -406,16 +509,16 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.68rem 1.35rem;
+  padding: 0.58rem 1.3rem;
   border-radius: 999px;
-  font: 700 0.9rem var(--sans);
+  font: 700 0.88rem var(--sans);
   color: #FFFDF7;
   border: 1.5px solid #D99A24;
   background: linear-gradient(135deg, #990B15 0%, #7A0810 100%);
   box-shadow: 0 4px 14px rgba(122, 8, 16, 0.35);
   cursor: pointer;
   transition: transform 0.2s var(--ease), box-shadow 0.2s, background 0.2s;
-  margin-top: 0.25rem;
+  margin-top: 0.15rem;
 }
 
 .btnPrimary:hover:not(:disabled) {
@@ -495,9 +598,9 @@
 
 /* ------------------------------ Footer Switch & Return Links ------------------------------ */
 .footerLinks {
-  margin-top: 0.65rem;
+  margin-top: 0.48rem;
   text-align: center;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--muted);
 }
 
@@ -514,7 +617,7 @@
 }
 
 .returnHome {
-  margin-top: 0.35rem;
+  margin-top: 0.22rem;
   text-align: center;
 }
 
@@ -522,7 +625,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--muted);
   text-decoration: none;
@@ -534,11 +637,11 @@
 }
 
 .agreementText {
-  margin-top: 0.35rem;
-  font-size: 0.72rem;
+  margin-top: 0.22rem;
+  font-size: 0.69rem;
   color: var(--muted);
   text-align: center;
-  line-height: 1.35;
+  line-height: 1.3;
 }
 
 /* ------------------------------ Authenticated Overview Card ------------------------------ */
@@ -649,6 +752,34 @@
 }
 
 @media (max-width: 540px) {
+  .templeFrame {
+    inset: 6px;
+    border-radius: 12px;
+  }
+  .sideMandala,
+  .lotusBloom {
+    display: none;
+  }
+  .goldCorner {
+    width: 34px;
+    height: 34px;
+    opacity: 0.65;
+  }
+  .authBrandLink {
+    padding: 0.4rem 0.9rem 0.4rem 0.45rem;
+    gap: 0.55rem;
+    margin-bottom: 0.75rem;
+  }
+  .authBrandLogo {
+    width: 40px;
+    height: 36px;
+  }
+  .authBrandName {
+    font-size: 0.98rem;
+  }
+  .authBrandTagline {
+    font-size: 0.6rem;
+  }
   .formRow {
     grid-template-columns: 1fr;
     gap: 0.6rem;

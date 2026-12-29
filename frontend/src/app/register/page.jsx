@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { registerUserApi, getCurrentUserApi } from '@/lib/api';
 import { useAuth } from '@/context/AuthContext';
+import { AuthBackdrop } from '@/components/auth/AuthBackdrop';
 import styles from '../auth.module.css';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -159,8 +160,7 @@ export default function RegisterPage() {
 
   return (
     <div className={styles.page}>
-      <div className={styles.bgGlowTop} aria-hidden="true" />
-      <div className={styles.bgGlowBottom} aria-hidden="true" />
+      <AuthBackdrop />
 
       <div className={styles.authContainer}>
         {/* Left Side: Brand Showcase */}

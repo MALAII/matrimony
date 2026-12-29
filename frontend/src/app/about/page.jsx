@@ -18,11 +18,12 @@ import {
   Users,
 } from 'lucide-react';
 import styles from './about.module.css';
+import { SITE_CONTACT } from '@/lib/siteContact';
 
 export const metadata = {
   title: 'About Us | Varaghi Matrimony | ஸ்ரீ வாராஹி திருமண தகவல் மையம்',
   description:
-    'தமிழர்களின் நீண்ட நாள் தேடலுக்கு ஓர் நிரந்தர தீர்வு. மதம், ஜாதி, எல்லை கடந்து இணைக்கும் உண்மையான உறவுகள். ஸ்ரீ வாராஹி திருமண தகவல் மையம், Ranipet, Tamil Nadu.',
+    `தமிழர்களின் நீண்ட நாள் தேடலுக்கு ஓர் நிரந்தர தீர்வு. மதம், ஜாதி, எல்லை கடந்து இணைக்கும் உண்மையான உறவுகள். ஸ்ரீ வாராஹி திருமண தகவல் மையம், ${SITE_CONTACT.officeAddress}.`,
 };
 
 const pillars = [
@@ -60,7 +61,7 @@ const pillars = [
     icon: PhoneCall,
     tamilTitle: 'நேரடி அலுவலக வழிகாட்டுதல்',
     engTitle: 'Personalized Human Consultation',
-    desc: 'இராணிப்பேட்டை அலுவலகத்தில் நேரிலும் தொலைபேசி வாயிலாகவும் குடும்பத்தினருக்குத் தேவையான அனைத்து ஆலோசனைகளும் கனிவுடன் வழங்கப்படும்.',
+    desc: 'வேலூர் அலுவலகத்தில் நேரிலும் தொலைபேசி வாயிலாகவும் குடும்பத்தினருக்குத் தேவையான அனைத்து ஆலோசனைகளும் கனிவுடன் வழங்கப்படும்.',
   },
 ];
 
@@ -82,7 +83,7 @@ const stats = [
   },
   {
     icon: MapPin,
-    num: 'Ranipet',
+    num: SITE_CONTACT.officeCity,
     label: 'தலைமை அலுவலகம், தமிழ்நாடு',
   },
 ];
@@ -136,7 +137,7 @@ export default function AboutPage() {
             </Link>
             <Link href="#contact-office" className={styles.btnSecondaryHero}>
               <PhoneCall size={16} aria-hidden="true" />
-              <span>Contact Ranipet Office</span>
+              <span>Contact Vellore Office</span>
             </Link>
           </div>
         </div>
@@ -230,7 +231,7 @@ export default function AboutPage() {
             <div className={styles.storyCardFeatures}>
               <div className={styles.storyCardFeatureItem}>
                 <ShieldCheck size={16} className={styles.storyCardFeatureIcon} aria-hidden="true" />
-                <span>தலைமை அலுவலகம்: இராணிப்பேட்டை, தமிழ்நாடு</span>
+                <span>தலைமை அலுவலகம்: வேலூர், தமிழ்நாடு</span>
               </div>
               <div className={styles.storyCardFeatureItem}>
                 <HeartHandshake size={16} className={styles.storyCardFeatureIcon} aria-hidden="true" />
@@ -302,7 +303,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 6. Ranipet Office & Support Headquarters Card */}
+      {/* 6. Vellore Office & Support Headquarters Card */}
       <section id="contact-office" className={styles.officeSection} aria-labelledby="office-heading">
         <div className={styles.officeCard}>
           <div className={styles.officeText}>
@@ -311,7 +312,7 @@ export default function AboutPage() {
               <span>நேரடி அலுவலகத் தொடர்பு</span>
             </span>
             <h2 id="office-heading" className={styles.officeTitle}>
-              இராணிப்பேட்டை தலைமை அலுவலகம்
+              வேலூர் தலைமை அலுவலகம்
             </h2>
             <p className={styles.officeSubtitle}>
               எங்கள் அலுவலகத்திற்கு நேரடியாக வருகை தந்து வரன்களைப் பார்வையிடலாம் அல்லது தொலைபேசி
@@ -321,25 +322,25 @@ export default function AboutPage() {
             <div className={styles.officeDetailsList}>
               <div className={styles.officeDetailItem}>
                 <MapPin size={17} className={styles.officeDetailIcon} aria-hidden="true" />
-                <span>Ranipet, Tamil Nadu, India</span>
+                <span>{SITE_CONTACT.officeAddress}</span>
               </div>
               <div className={styles.officeDetailItem}>
                 <Phone size={17} className={styles.officeDetailIcon} aria-hidden="true" />
                 <span>
                   Helpline:{' '}
-                  <a href="tel:+916381921242">+91 63819 21242</a>
+                  <a href={SITE_CONTACT.phoneHref}>{SITE_CONTACT.phoneDisplay}</a>
                 </span>
               </div>
               <div className={styles.officeDetailItem}>
                 <Mail size={17} className={styles.officeDetailIcon} aria-hidden="true" />
                 <span>
                   Email:{' '}
-                  <a href="mailto:varaghiimatrimony@gmail.com">varaghiimatrimony@gmail.com</a>
+                  <a href={SITE_CONTACT.emailHref}>{SITE_CONTACT.email}</a>
                 </span>
               </div>
               <div className={styles.officeDetailItem}>
                 <Clock size={17} className={styles.officeDetailIcon} aria-hidden="true" />
-                <span>அலுவலக நேரம்: திங்கள் முதல் சனி வரை, காலை 9:00 - மாலை 7:00</span>
+                <span>{SITE_CONTACT.officeHoursTa}</span>
               </div>
             </div>
           </div>
@@ -351,12 +352,12 @@ export default function AboutPage() {
               எங்கள் திருமண ஆலோசகர்களுடன் நேரடியாகப் பேச அல்லது வாட்ஸ்அப் மூலம் தொடர்புகொள்ள:
             </p>
             <div className={styles.officeButtons}>
-              <a href="tel:+916381921242" className={styles.btnOfficeCall}>
+              <a href={SITE_CONTACT.phoneHref} className={styles.btnOfficeCall}>
                 <PhoneCall size={16} aria-hidden="true" />
-                <span>Call +91 63819 21242</span>
+                <span>Call {SITE_CONTACT.phoneDisplay}</span>
               </a>
               <a
-                href="https://wa.me/916381921242?text=வணக்கம்,%20ஸ்ரீ%20வாராஹி%20திருமண%20தகவல்%20மையம்%20பற்றி%20அறிய%20விரும்புகிறேன்."
+                href={SITE_CONTACT.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.btnOfficeWhatsApp}

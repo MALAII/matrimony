@@ -616,15 +616,17 @@
 
 .officeDetailItem {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.75rem;
   font-size: 0.92rem;
+  line-height: 1.5;
   color: #F8E5BF;
 }
 
 .officeDetailIcon {
   color: #FFDF73;
   flex-shrink: 0;
+  margin-top: 3px;
 }
 
 .officeDetailItem a {

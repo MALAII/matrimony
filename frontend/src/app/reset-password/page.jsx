@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { Sparkles, Eye, EyeOff, CheckCircle2, AlertCircle, ArrowLeft, ArrowRight, RefreshCw } from 'lucide-react';
 import { verifyResetTokenApi, resetPasswordApi } from '@/lib/api';
+import { AuthBackdrop } from '@/components/auth/AuthBackdrop';
 import styles from '../auth.module.css';
 
 function ResetPasswordContent() {
@@ -294,8 +295,7 @@ function ResetPasswordContent() {
 export default function ResetPasswordPage() {
   return (
     <div className={styles.page}>
-      <div className={styles.bgGlowTop} aria-hidden="true" />
-      <div className={styles.bgGlowBottom} aria-hidden="true" />
+      <AuthBackdrop />
 
       <Suspense
         fallback={

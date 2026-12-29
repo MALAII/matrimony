@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { Sparkles, ArrowLeft, CheckCircle2, AlertCircle, Mail, ArrowRight } from 'lucide-react';
 import { forgotPasswordApi } from '@/lib/api';
+import { AuthBackdrop } from '@/components/auth/AuthBackdrop';
 import styles from '../auth.module.css';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -53,8 +54,7 @@ export default function ForgotPasswordPage() {
 
   return (
     <div className={styles.page}>
-      <div className={styles.bgGlowTop} aria-hidden="true" />
-      <div className={styles.bgGlowBottom} aria-hidden="true" />
+      <AuthBackdrop />
 
       <div className={styles.authContainerNarrow}>
         <header className={styles.formHeader}>

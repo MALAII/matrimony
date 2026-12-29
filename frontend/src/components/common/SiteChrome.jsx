@@ -11,7 +11,7 @@ const AUTH_PAGES = ['/login', '/register', '/forgot-password', '/reset-password'
 /**
  * Wraps public/member pages with the site header and footer.
  * Admin routes render their own dedicated shell (sidebar layout), so chrome is skipped there.
- * Auth routes render without the full sitemap footer so auth forms fit seamlessly in the viewport without page scroll.
+ * Auth routes render without the navbar or full sitemap footer so auth forms center cleanly in the viewport.
  *
  * Strict Role Separation:
  * If an administrator is logged in and navigates to public/member pages, they are automatically
@@ -23,7 +23,7 @@ export function SiteChrome({ children }) {
   const { currentUser, authLoading } = useAuth();
 
   const isAdminRoute = pathname === '/admin' || pathname.startsWith('/admin/');
-  const isAuthPage = AUTH_PAGES.includes(pathname);
+  const isAuthPage = AUTH_PAGES.some((route) => pathname === route || pathname.startsWith(`${route}/`));
   const isAdminUser = currentUser?.role === 'admin';
 
   // Strict Admin Isolation: Automatically redirect administrators away from user pages to /admin
@@ -81,7 +81,7 @@ export function SiteChrome({ children }) {
           </filter>
         </defs>
       </svg>
-      <Header />
+      {!isAuthPage && <Header />}
       <main className="main-content">{children}</main>
       {!isAuthPage && <Footer />}
     </div>

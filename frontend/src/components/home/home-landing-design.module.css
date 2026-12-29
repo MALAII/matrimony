@@ -402,7 +402,7 @@
 .note { margin-top: 2rem; text-align: center; font-size: 0.88rem; color: var(--text-muted); }
 
 /* cta */
-.ctaWrap { max-width: 1240px; margin: 0 auto; padding: 0 1.5rem clamp(4rem, 8vw, 6.5rem); }
+.ctaWrap { max-width: 1240px; margin: 0 auto; padding: 0 1.5rem 2.2rem; }
 .cta {
   position: relative; overflow: hidden; display: grid; grid-template-columns: 1.1fr 0.9fr; border-radius: 32px; color: #fff;
   background: radial-gradient(520px 340px at 0% 0%, rgba(253, 219, 0, 0.16), transparent 70%), linear-gradient(160deg, var(--maroon-dark), var(--maroon));
@@ -626,6 +626,95 @@
   .ring { left: calc(50% - 190px); }
 }
 
+/* office contact strip */
+.officeStripWrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 1.5rem clamp(4rem, 8vw, 6rem);
+  scroll-margin-top: 84px;
+}
+.officeStripCard {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  align-items: center;
+  padding: clamp(1.8rem, 3.2vw, 2.6rem);
+  border-radius: 26px;
+  background: linear-gradient(135deg, #FFFCE6 0%, #FFF1AE 100%);
+  border: 2px solid var(--haldi);
+  box-shadow: 0 22px 46px -28px rgba(101, 13, 24, 0.25);
+}
+.officeStripInfo h2 {
+  margin: 0.45rem 0 0.6rem;
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  line-height: 1.25;
+  color: var(--maroon);
+}
+.officeStripSub {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+  margin-bottom: 1.15rem;
+}
+.officeStripList {
+  display: grid;
+  gap: 0.65rem;
+}
+.officeStripItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.93rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text);
+}
+.officeStripItem svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--red);
+}
+.officeStripItem a {
+  color: var(--maroon);
+  font-weight: 700;
+  text-decoration: none;
+}
+.officeStripItem a:hover {
+  text-decoration: underline;
+  color: var(--red);
+}
+.officeStripActions {
+  display: grid;
+  gap: 0.75rem;
+}
+.officeStripActions > a {
+  width: 100%;
+}
+.btnWhatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.4rem;
+  border-radius: 999px;
+  font: 700 0.94rem var(--sans);
+  text-decoration: none;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #16A34A 0%, #15803D 100%);
+  border: 1.5px solid #166534;
+  box-shadow: 0 8px 18px -6px rgba(21, 128, 61, 0.45);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+.btnWhatsapp:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -6px rgba(21, 128, 61, 0.55);
+}
+@media (max-width: 900px) {
+  .officeStripCard {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 900px) {
   .why, .faqWrap { grid-template-columns: 1fr; }
   .factsInner { grid-template-columns: repeat(2, 1fr); }
@@ -653,4 +742,93 @@
 
 @media (min-width: 601px) and (max-width: 900px) {
   .ring { left: calc(50% - 190px); }
+}
+
+/* office contact strip */
+.officeStripWrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 1.5rem clamp(4rem, 8vw, 6rem);
+  scroll-margin-top: 84px;
+}
+.officeStripCard {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  align-items: center;
+  padding: clamp(1.8rem, 3.2vw, 2.6rem);
+  border-radius: 26px;
+  background: linear-gradient(135deg, #FFFCE6 0%, #FFF1AE 100%);
+  border: 2px solid var(--haldi);
+  box-shadow: 0 22px 46px -28px rgba(101, 13, 24, 0.25);
+}
+.officeStripInfo h2 {
+  margin: 0.45rem 0 0.6rem;
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  line-height: 1.25;
+  color: var(--maroon);
+}
+.officeStripSub {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+  margin-bottom: 1.15rem;
+}
+.officeStripList {
+  display: grid;
+  gap: 0.65rem;
+}
+.officeStripItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.93rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text);
+}
+.officeStripItem svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--red);
+}
+.officeStripItem a {
+  color: var(--maroon);
+  font-weight: 700;
+  text-decoration: none;
+}
+.officeStripItem a:hover {
+  text-decoration: underline;
+  color: var(--red);
+}
+.officeStripActions {
+  display: grid;
+  gap: 0.75rem;
+}
+.officeStripActions > a {
+  width: 100%;
+}
+.btnWhatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.4rem;
+  border-radius: 999px;
+  font: 700 0.94rem var(--sans);
+  text-decoration: none;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #16A34A 0%, #15803D 100%);
+  border: 1.5px solid #166534;
+  box-shadow: 0 8px 18px -6px rgba(21, 128, 61, 0.45);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+.btnWhatsapp:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -6px rgba(21, 128, 61, 0.55);
+}
+@media (max-width: 900px) {
+  .officeStripCard {
+    grid-template-columns: 1fr;
+  }
 }

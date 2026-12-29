@@ -1,0 +1,243 @@
+.page {
+  min-height: 75vh;
+  background: radial-gradient(circle at 20% 10%, rgba(253, 219, 0, 0.28) 0%, rgba(255, 248, 233, 0.9) 55%, #fffdf8 100%);
+  padding: clamp(3rem, 6vw, 4.75rem) 1.5rem clamp(4rem, 7vw, 6rem);
+  color: var(--text-main, #351B1B);
+}
+
+.inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.hero {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 3rem;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--primary-dark, #650D18);
+  background: rgba(253, 219, 0, 0.38);
+  border: 1.5px solid #D99A24;
+  margin-bottom: 1rem;
+}
+
+.title {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(2rem, 3.8vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--primary-dark, #650D18);
+  margin: 0 0 0.85rem;
+}
+
+.subtitle {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-muted, #6B4A4A);
+  margin: 0;
+}
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 2rem;
+  align-items: stretch;
+}
+
+.officeCard {
+  background: #FFFFFF;
+  border: 1.5px solid #E8C547;
+  border-radius: 24px;
+  padding: clamp(1.75rem, 3.5vw, 2.6rem);
+  box-shadow: 0 22px 46px -28px rgba(101, 13, 24, 0.25);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cardHeading {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(1.45rem, 2.3vw, 1.85rem);
+  font-weight: 800;
+  color: var(--primary-dark, #650D18);
+  margin: 0.45rem 0 0.5rem;
+}
+
+.cardSub {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--text-muted, #6B4A4A);
+  margin: 0 0 1.6rem;
+}
+
+.detailsList {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.detailItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 0.95rem 1.05rem;
+  border-radius: 14px;
+  background: #FFFDF0;
+  border: 1px solid #F0D97D;
+}
+
+.detailIcon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  color: var(--primary, #A20D16);
+  background: #FEF08A;
+  border: 1px solid #E5C250;
+}
+
+.detailLabel {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #9E6300;
+  margin-bottom: 0.2rem;
+}
+
+.detailValue {
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--primary-dark, #650D18);
+}
+
+.detailValue a {
+  color: var(--primary, #A20D16);
+  text-decoration: none;
+}
+
+.detailValue a:hover {
+  text-decoration: underline;
+}
+
+.actionCard {
+  background: linear-gradient(155deg, #4A0811 0%, #650D18 100%);
+  border: 2px solid #FDDB00;
+  border-radius: 24px;
+  padding: clamp(1.75rem, 3.2vw, 2.4rem);
+  color: #FFFDF8;
+  box-shadow: 0 28px 56px -30px rgba(101, 13, 24, 0.55);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.actionTitle {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #FDDB00;
+  margin: 0 0 0.65rem;
+}
+
+.actionDesc {
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: rgba(255, 248, 233, 0.85);
+  margin: 0 0 1.6rem;
+}
+
+.actionButtons {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.btnCall {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.88rem 1.25rem;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: #4A0811;
+  background: linear-gradient(135deg, #FDDB00 0%, #F2C200 100%);
+  border: 1.5px solid #9E6300;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btnCall:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(253, 219, 0, 0.35);
+}
+
+.btnWhatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.88rem 1.25rem;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #22C55E 0%, #16A34A 100%);
+  border: 1.5px solid #15803D;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btnWhatsapp:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(34, 197, 94, 0.35);
+}
+
+.btnDirections {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.25rem;
+  border-radius: 12px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: #FFFDF8;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(253, 219, 0, 0.55);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.btnDirections:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: #FDDB00;
+}
+
+.blessing {
+  margin-top: 1.6rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(253, 219, 0, 0.25);
+  font-size: 0.84rem;
+  color: #FBEFD6;
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .cardGrid {
+    grid-template-columns: 1fr;
+  }
+}

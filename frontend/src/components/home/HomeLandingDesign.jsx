@@ -7,10 +7,13 @@ import {
   ArrowRight,
   BookUser,
   CalendarClock,
+  Clock,
   Crown,
   Gem,
   Languages,
   Mail,
+  MapPin,
+  MessageCircle,
   Search,
   UserRoundPlus,
   Check,
@@ -24,6 +27,7 @@ import {
   UsersRound,
 } from "lucide-react";
 import styles from "./home-landing-design.module.css";
+import { SITE_CONTACT } from "@/lib/siteContact";
 
 const languages = ["தமிழ்", "తెలుగు", "ಕನ್ನಡ", "മലയാളം"];
 
@@ -49,8 +53,8 @@ const bottomFeatures = [
   {
     Icon: PhoneCall,
     title: "நேரடி அலுவலக வழிகாட்டுதல்",
-    tamilTitle: "Ranipet Head Office Support",
-    text: "இராணிப்பேட்டை அலுவலகத்தின் கனிவான ஆலோசனை மற்றும் குடும்ப வழிகாட்டுதல்.",
+    tamilTitle: "Vellore Head Office Support",
+    text: "வேலூர் அலுவலகத்தின் கனிவான ஆலோசனை மற்றும் குடும்ப வழிகாட்டுதல்.",
   },
 ];
 
@@ -58,7 +62,7 @@ const facts = [
   { Icon: ShieldCheck, value: "100%", label: "சரிபார்க்கப்பட்ட வரன்கள்" },
   { Icon: UsersRound, value: "50+", label: "தென்னிந்திய சமூகங்கள்" },
   { Icon: Languages, value: "4", label: "மொழிகள் (தமிழ், தெலுங்கு, கன்னடம், மலையாளம்)" },
-  { Icon: PhoneCall, value: "Ranipet", label: "தலைமை அலுவலகம், தமிழ்நாடு" },
+  { Icon: PhoneCall, value: SITE_CONTACT.officeCity, label: `தலைமை அலுவலகம் • ${SITE_CONTACT.phoneShort}` },
 ];
 
 const features = [
@@ -90,7 +94,7 @@ const features = [
   {
     Icon: HeartHandshake,
     title: "தென்னிந்தியப் பண்பாடு & வழிகாட்டுதல்",
-    text: "தமிழ், தெலுங்கு, கன்னடம், மலையாளம் ஆகிய பாரம்பரிய முறைகளை மதித்து இராணிப்பேட்டை அலுவலக வழிகாட்டுதலுடன்.",
+    text: "தமிழ், தெலுங்கு, கன்னடம், மலையாளம் ஆகிய பாரம்பரிய முறைகளை மதித்து வேலூர் அலுவலக வழிகாட்டுதலுடன்.",
   },
 ];
 
@@ -249,7 +253,7 @@ export default function HomeLandingDesign({
           <div className={styles.heroText}>
             <span className={styles.heroTrustBadge}>
               <ShieldCheck size={14} aria-hidden="true" />
-              ஸ்ரீ வாராஹி திருமண தகவல் மையம் &bull; இராணிப்பேட்டை
+              ஸ்ரீ வாராஹி திருமண தகவல் மையம் &bull; {SITE_CONTACT.officeCityTamil}
             </span>
             <h1 id="home-title">
               தமிழர்களின் நீண்ட நாள் தேடலுக்கு <em>ஓர் நிரந்தர தீர்வு</em>
@@ -574,6 +578,54 @@ export default function HomeLandingDesign({
           </div>
           <div className={styles.ctaPhoto} aria-hidden="true">
             <Image src={heroImage} alt="Auspicious South Indian wedding couple" fill sizes="(max-width: 900px) 100vw, 480px" className={styles.ctaImg} />
+          </div>
+        </div>
+      </section>
+
+      {/* --------------------------- OFFICE CONTACT --------------------------- */}
+      <section id="contact" className={styles.officeStripWrap} aria-labelledby="home-office-title">
+        <div className={`${styles.officeStripCard} reveal`}>
+          <div className={styles.officeStripInfo}>
+            <span className={styles.kicker}>நேரடி அலுவலகத் தொடர்பு &bull; {SITE_CONTACT.officeCityTamil}</span>
+            <h2 id="home-office-title">வேலூர் தலைமை அலுவலகம்</h2>
+            <p className={styles.officeStripSub}>
+              எங்கள் அலுவலகத்திற்கு நேரடியாக வருகை தந்து அல்லது தொலைபேசி வாயிலாகத் தொடர்பு கொண்டு வரன் பதிவு &amp; வழிகாட்டுதல் பெறலாம்.
+            </p>
+            <div className={styles.officeStripList}>
+              <div className={styles.officeStripItem}>
+                <MapPin size={17} aria-hidden="true" />
+                <span>{SITE_CONTACT.officeAddress}</span>
+              </div>
+              <div className={styles.officeStripItem}>
+                <PhoneCall size={17} aria-hidden="true" />
+                <a href={SITE_CONTACT.phoneHref}>{SITE_CONTACT.phoneDisplay}</a>
+              </div>
+              <div className={styles.officeStripItem}>
+                <Mail size={17} aria-hidden="true" />
+                <a href={SITE_CONTACT.emailHref}>{SITE_CONTACT.email}</a>
+              </div>
+              <div className={styles.officeStripItem}>
+                <Clock size={17} aria-hidden="true" />
+                <span>{SITE_CONTACT.officeHoursTa}</span>
+              </div>
+            </div>
+          </div>
+
+          <div className={styles.officeStripActions}>
+            <a href={SITE_CONTACT.phoneHref} className={styles.btnPrimary}>
+              <PhoneCall size={16} aria-hidden="true" /> Call {SITE_CONTACT.phoneDisplay}
+            </a>
+            <a
+              href={SITE_CONTACT.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.btnWhatsapp}
+            >
+              <MessageCircle size={16} aria-hidden="true" /> Chat on WhatsApp
+            </a>
+            <Link href="/contact" className={styles.btnOutline}>
+              Contact &amp; Office Details <ArrowRight size={16} aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>

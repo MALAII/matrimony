@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
+import { SITE_CONTACT } from '@/lib/siteContact';
 
 const exploreLinks = [
   { href: '/', label: 'Home' },
@@ -29,7 +30,7 @@ const accountLinks = [
   { href: '/profile', label: 'My Profile & Biodata' },
   { href: '/membership', label: 'Membership Plans' },
   { href: '/members', label: 'Search Matches' },
-  { href: '/#contact', label: 'Help & Support' },
+  { href: '/contact', label: 'Help & Support' },
 ];
 
 const trustHighlights = [
@@ -51,7 +52,7 @@ const trustHighlights = [
   {
     icon: PhoneCall,
     title: 'நேரடி அலுவலக வழிகாட்டுதல்',
-    subtitle: 'Dedicated family support in Ranipet',
+    subtitle: 'Dedicated family support in Vellore',
   },
 ];
 
@@ -111,15 +112,19 @@ export const Footer = () => {
           <div className="site-footer-contact-list">
             <div className="site-footer-contact-item">
               <MapPin size={15} className="site-footer-contact-icon" aria-hidden="true" />
-              <span>Ranipet, Tamil Nadu, India</span>
+              <span>{SITE_CONTACT.officeAddress}</span>
+            </div>
+            <div className="site-footer-contact-item">
+              <PhoneCall size={15} className="site-footer-contact-icon" aria-hidden="true" />
+              <a href={SITE_CONTACT.phoneHref}>{SITE_CONTACT.phoneDisplay}</a>
             </div>
             <div className="site-footer-contact-item">
               <Mail size={15} className="site-footer-contact-icon" aria-hidden="true" />
-              <a href="mailto:varaghiimatrimony@gmail.com">varaghiimatrimony@gmail.com</a>
+              <a href={SITE_CONTACT.emailHref}>{SITE_CONTACT.email}</a>
             </div>
             <div className="site-footer-contact-item">
               <Clock size={15} className="site-footer-contact-icon" aria-hidden="true" />
-              <span>Office Hours: 9:00 AM – 7:00 PM</span>
+              <span>{SITE_CONTACT.officeHoursEn}</span>
             </div>
           </div>
         </div>

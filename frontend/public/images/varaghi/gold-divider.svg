@@ -1,21 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 14" width="100%" height="13" preserveAspectRatio="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 14" width="160" height="14" preserveAspectRatio="none">
   <defs>
-    <linearGradient id="varaghiGoldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#D99A24" stop-opacity="0.7" />
-      <stop offset="15%" stop-color="#E5AD35" stop-opacity="0.95" />
-      <stop offset="40%" stop-color="#C58918" />
-      <stop offset="50%" stop-color="#FFDF73" />
-      <stop offset="60%" stop-color="#C58918" />
-      <stop offset="85%" stop-color="#E5AD35" stop-opacity="0.95" />
-      <stop offset="100%" stop-color="#D99A24" stop-opacity="0.7" />
+    <linearGradient id="varaghiGoldGrad" gradientUnits="userSpaceOnUse" x1="2" y1="7" x2="258" y2="7">
+      <stop offset="0%" stop-color="#D99A24" stop-opacity="0.65" />
+      <stop offset="18%" stop-color="#C58918" stop-opacity="0.95" />
+      <stop offset="40%" stop-color="#B8801B" />
+      <stop offset="50%" stop-color="#E5AD35" />
+      <stop offset="60%" stop-color="#B8801B" />
+      <stop offset="82%" stop-color="#C58918" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#D99A24" stop-opacity="0.65" />
     </linearGradient>
   </defs>
 
   <!-- Left horizontal accent rule reaching the left edge of 'VARAGHI' -->
-  <line x1="2" y1="7" x2="102" y2="7" stroke="url(#varaghiGoldGrad)" stroke-width="1.5" stroke-linecap="round" />
+  <rect x="2" y="6.25" width="100" height="1.5" rx="0.75" fill="url(#varaghiGoldGrad)" />
   
   <!-- Right horizontal accent rule reaching the right edge of 'MATRIMONY' -->
-  <line x1="158" y1="7" x2="258" y2="7" stroke="url(#varaghiGoldGrad)" stroke-width="1.5" stroke-linecap="round" />
+  <rect x="158" y="6.25" width="100" height="1.5" rx="0.75" fill="url(#varaghiGoldGrad)" />
 
   <!-- Left scroll loop flourish -->
   <path d="M 102 7 C 108 3, 114 3, 118 7 C 114 11, 108 11, 102 7 Z" fill="none" stroke="#D99A24" stroke-width="1.1" />
